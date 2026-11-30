@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-label="Illustrative Evi Interview Score of three out of five, with five-segment feedback for Open questions, no selling; Past behavior; and Discovery, not pitching. Discovery, not pitching is the weakest area and suggests asking about the customer's process before describing a solution.">
+<!-- Source for public/evi/interview-score.webp. It is rendered with Fraunces, Inter and IBM Plex Mono.
+     Do not serve this file directly: without those fonts the text reflows. -->
+<rect x="0" y="0" width="1600" height="1100" fill="#FFFFFF" />
+<style>
+.serif {font-family:'Fraunces', 'Liberation Serif', Georgia, serif; font-variation-settings:'opsz' 72;}
+.sans {font-family:'Inter','Arial',sans-serif;}
+.mono {font-family:'IBM Plex Mono','Liberation Mono',monospace;}
+</style>
+<g transform="translate(0,-40)">
+<rect x="100" y="172" width="548" height="835" rx="5" fill="#F5F4F8" stroke="#15131D" stroke-width="3"/>
+<text x="146" y="257" class="mono" font-size="57" font-weight="600" fill="#56555C" letter-spacing="1.5">INTERVIEW</text>
+<text x="146" y="322" class="mono" font-size="57" font-weight="600" fill="#56555C" letter-spacing="1.5">SCORE</text>
+<line x1="146" y1="365" x2="602" y2="365" stroke="#E0DFE3" stroke-width="2" />
+<text x="138" y="775" class="serif" font-size="255" font-weight="700" fill="#15131D">3/5</text>
+<text x="758" y="237" class="sans" font-size="60" font-weight="550" fill="#15131D">Open questions,</text>
+<text x="758" y="308" class="sans" font-size="60" font-weight="550" fill="#15131D">no selling</text>
+<rect x="758" y="340" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="893" y="340" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="1028" y="340" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="1163" y="340" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
+<rect x="1298" y="340" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
+<line x1="758" y1="438" x2="1500" y2="438" stroke="#E0DFE3" stroke-width="2"/>
+<text x="758" y="516" class="sans" font-size="60" font-weight="550" fill="#15131D">Past behavior</text>
+<rect x="758" y="548" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="893" y="548" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="1028" y="548" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="1163" y="548" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="1298" y="548" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
+<line x1="758" y1="646" x2="1500" y2="646" stroke="#E0DFE3" stroke-width="2"/>
+<rect x="736" y="684" width="764" height="323" rx="5" fill="#F5F0FB"/>
+<rect x="736" y="684" width="6" height="323" fill="#5D3092"/>
+<text x="758" y="752" class="sans" font-size="56" font-weight="650" fill="#15131D">Discovery, not pitching</text>
+<rect x="758" y="784" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="893" y="784" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="1028" y="784" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
+<rect x="1163" y="784" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
+<rect x="1298" y="784" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
+<text x="758" y="904" class="sans" font-size="56" font-weight="550" fill="#5D3092">Ask how they handle it</text>
+<text x="758" y="966" class="sans" font-size="56" font-weight="550" fill="#5D3092">before you pitch.</text>
+</g>
+</svg>

@@ -43,8 +43,9 @@ const TRUST_LINE =
   "Built at the NYU Leslie Entrepreneurial Institute. Opening to a small group of outside programs for Spring 2027.";
 
 /**
- * Screenshots. Put each capture in /public/evi/ and set `src` (plus `alt`, and
+ * Screenshots. Put each image in /public/evi/ and set `src` (plus `alt`, and
  * `width`/`height` in pixels). Until then the page shows a labeled frame.
+ * Images 2 to 4 are rendered from the SVGs in /design/evi/ with the site's fonts.
  */
 interface Shot {
   src: string;
@@ -55,33 +56,50 @@ interface Shot {
   brief: string;
   /** Shape of the empty frame. */
   ratio: string;
+  /** Small line under the image, for example to mark a redrawn example. */
+  note?: string;
   /** Optional taller version of the image, shown instead on screens under 768px. */
   phone?: { src: string; width?: number; height?: number; ratio: string };
 }
 
+/** Shown under images that are simplified redraws of a report, not captures. "" hides it. */
+const ILLUSTRATIVE = "Illustrative example";
+
 const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
   1: {
-    src: "",
-    alt: "",
+    src: "/evi/interview-report.webp",
+    alt: "Illustrative Evi interview report. Interview Score 3 out of 5, Provisional. Evidence Score 3 out of 5, Nice to Have. Below are three transcript lines, with the student's question “Would this save your staff time each week?” marked as a leading question.",
+    width: 1402,
+    height: 1122,
+    note: ILLUSTRATIVE,
     brief: "One interview report, cropped to the two scores and the first line-by-line callouts",
     ratio: "5 / 4",
   },
   2: {
-    src: "",
-    alt: "",
+    src: "/evi/line-by-line-feedback.webp",
+    alt: "Illustrative line-by-line feedback. The student's question “Would this save your staff time each week?” is highlighted and noted as a leading question. A card titled Questions you could have asked lists “How do you handle reminders today?” and “When was the last reminder missed?”",
+    width: 1600,
+    height: 1100,
+    note: ILLUSTRATIVE,
     brief:
       "Transcript callouts with a quoted moment, plus the “Questions you could have asked” list",
     ratio: "16 / 11",
   },
   3: {
-    src: "",
-    alt: "",
+    src: "/evi/interview-score.webp",
+    alt: "Illustrative Interview Score of 3 out of 5, with ratings for three areas: Open questions, no selling; Past behavior; and Discovery, not pitching. The weakest area carries the advice “Ask how they handle it before you pitch.”",
+    width: 1600,
+    height: 1100,
+    note: ILLUSTRATIVE,
     brief: "Interview Score panel with the per-area ratings",
     ratio: "16 / 11",
   },
   4: {
-    src: "",
-    alt: "",
+    src: "/evi/evidence-score.webp",
+    alt: "Illustrative Evidence Score. A five-level Pain Scale runs from Not a Problem to Hair on Fire, with 3 out of 5, Nice to Have, selected. One customer quote, “We call patients ourselves,” is marked as supporting evidence. Another, “That would be nice,” is flagged as a supplied anchor.",
+    width: 1600,
+    height: 1100,
+    note: ILLUSTRATIVE,
     brief:
       "Evidence Score with the Pain Scale level, the supporting quotes, and one flagged false positive",
     ratio: "16 / 11",
@@ -348,25 +366,32 @@ function Screenshot({ n, eager = false }: { n: keyof typeof shots; eager?: boole
   const shot = shots[n];
   if (shot.src) {
     return (
-      <picture className="block">
-        {shot.phone?.src ? (
-          <source
-            media="(max-width: 767px)"
-            srcSet={shot.phone.src}
-            width={shot.phone.width}
-            height={shot.phone.height}
+      <figure>
+        <picture className="block">
+          {shot.phone?.src ? (
+            <source
+              media="(max-width: 767px)"
+              srcSet={shot.phone.src}
+              width={shot.phone.width}
+              height={shot.phone.height}
+            />
+          ) : null}
+          <img
+            src={shot.src}
+            alt={shot.alt}
+            width={shot.width}
+            height={shot.height}
+            loading={eager ? "eager" : "lazy"}
+            className="w-full h-auto rounded-sm border shadow-[0_12px_32px_-12px_rgba(20,20,40,0.25)]"
+            style={RULE}
           />
+        </picture>
+        {shot.note ? (
+          <figcaption className="mt-3 font-mono text-[11px] text-muted-foreground">
+            {shot.note}
+          </figcaption>
         ) : null}
-        <img
-          src={shot.src}
-          alt={shot.alt}
-          width={shot.width}
-          height={shot.height}
-          loading={eager ? "eager" : "lazy"}
-          className="w-full h-auto rounded-sm border shadow-[0_12px_32px_-12px_rgba(20,20,40,0.25)]"
-          style={RULE}
-        />
-      </picture>
+      </figure>
     );
   }
   return (
