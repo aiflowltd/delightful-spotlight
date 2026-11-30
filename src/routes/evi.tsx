@@ -55,6 +55,8 @@ interface Shot {
   brief: string;
   /** Shape of the empty frame. */
   ratio: string;
+  /** Optional taller version of the image, shown instead on screens under 768px. */
+  phone?: { src: string; width?: number; height?: number; ratio: string };
 }
 
 const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
@@ -87,8 +89,10 @@ const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
   5: {
     src: "",
     alt: "",
-    brief: "Cohort dashboard with interview counts per team and the score distribution",
-    ratio: "16 / 11",
+    brief:
+      "Cohort dashboard, full width: interview counts per team, how recently, who needs a conversation, and how the class is scoring",
+    ratio: "16 / 9",
+    phone: { src: "", ratio: "4 / 5" },
   },
 };
 
@@ -103,6 +107,8 @@ interface Feature {
   title: string;
   body: string;
   shot: 2 | 3 | 4 | 5;
+  /** Stack the copy above the image and give the image the full width. */
+  wide?: boolean;
   /** Optional proof line under the copy. Only fill in once Darren has approved it. */
   proof?: string;
 }
@@ -133,6 +139,7 @@ const features: Feature[] = [
     title: "Automatic counts for your class",
     body: "Self-reported tallies are gone. The instructor dashboard shows how many real interviews each team has submitted, how recently, and how the class is scoring. You see who is doing the work and who needs a conversation, without opening a single transcript.",
     shot: 5,
+    wide: true,
     // Awaiting approval: "In one class pilot, the completion check caught two
     // five-minute interviews and one that was mostly a pitch."
     proof: "",
@@ -341,27 +348,40 @@ function Screenshot({ n, eager = false }: { n: keyof typeof shots; eager?: boole
   const shot = shots[n];
   if (shot.src) {
     return (
-      <img
-        src={shot.src}
-        alt={shot.alt}
-        width={shot.width}
-        height={shot.height}
-        loading={eager ? "eager" : "lazy"}
-        className="w-full h-auto rounded-sm border shadow-[0_12px_32px_-12px_rgba(20,20,40,0.25)]"
-        style={RULE}
-      />
+      <picture className="block">
+        {shot.phone?.src ? (
+          <source
+            media="(max-width: 767px)"
+            srcSet={shot.phone.src}
+            width={shot.phone.width}
+            height={shot.phone.height}
+          />
+        ) : null}
+        <img
+          src={shot.src}
+          alt={shot.alt}
+          width={shot.width}
+          height={shot.height}
+          loading={eager ? "eager" : "lazy"}
+          className="w-full h-auto rounded-sm border shadow-[0_12px_32px_-12px_rgba(20,20,40,0.25)]"
+          style={RULE}
+        />
+      </picture>
     );
   }
   return (
     <div
       role="img"
       aria-label={`Screenshot ${n} goes here: ${shot.brief}`}
-      className="w-full grid place-items-center rounded-sm border border-dashed p-6 text-center"
-      style={{
-        aspectRatio: shot.ratio,
-        borderColor: "#c9c6d3",
-        background: `repeating-linear-gradient(135deg, transparent 0 11px, rgb(93 48 146 / 0.035) 11px 12px), ${TINT}`,
-      }}
+      className="w-full grid place-items-center rounded-sm border border-dashed p-6 text-center aspect-(--ratio-phone) md:aspect-(--ratio)"
+      style={
+        {
+          "--ratio": shot.ratio,
+          "--ratio-phone": shot.phone?.ratio ?? shot.ratio,
+          borderColor: "#c9c6d3",
+          background: `repeating-linear-gradient(135deg, transparent 0 11px, rgb(93 48 146 / 0.035) 11px 12px), ${TINT}`,
+        } as React.CSSProperties
+      }
     >
       <div className="max-w-[19rem]">
         <div className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
@@ -455,6 +475,61 @@ function Problem() {
   );
 }
 
+function FeatureCopy({
+  feature,
+  index,
+  draft,
+  wide = false,
+}: {
+  feature: Feature;
+  index: number;
+  draft: boolean;
+  wide?: boolean;
+}) {
+  const heading = (
+    <div>
+      <div className="font-display text-4xl" style={{ color: "var(--violet)" }}>
+        {String(index + 1).padStart(2, "0")}
+      </div>
+      <h3 className="mt-4 font-display text-2xl sm:text-[1.9rem] leading-[1.12] [text-wrap:balance]">
+        {feature.title}
+      </h3>
+    </div>
+  );
+  const body = (
+    <div>
+      <p className="max-w-xl text-[1.0625rem] leading-[1.7] text-muted-foreground">
+        {feature.body}
+      </p>
+      {feature.proof ? (
+        <p
+          className="mt-5 max-w-xl pl-4 border-l-2 text-[0.95rem] leading-relaxed text-ink"
+          style={{ borderColor: "var(--violet)" }}
+        >
+          {feature.proof}
+        </p>
+      ) : null}
+      {draft && feature.proof === "" ? (
+        <p className="mt-5">
+          <Open>Proof line, pending approval</Open>
+        </p>
+      ) : null}
+    </div>
+  );
+  // Wide: heading on the left, copy on the right, both sitting on the image below.
+  return wide ? (
+    <div className="grid lg:grid-cols-2 gap-4 lg:gap-16 items-end">
+      {heading}
+      {body}
+    </div>
+  ) : (
+    <div className="space-y-4">
+      {heading}
+      {body}
+    </div>
+  );
+}
+
 function Features({ draft }: { draft: boolean }) {
   return (
     <section className="border-b" style={RULE}>
@@ -463,38 +538,26 @@ function Features({ draft }: { draft: boolean }) {
           Feedback on every interview. A clear view of the whole class.
         </h2>
         <div className="mt-14 lg:mt-20 space-y-16 lg:space-y-24">
-          {features.map((feature, i) => (
-            <article
-              key={feature.title}
-              className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center"
-            >
-              <div className={i % 2 === 0 ? "lg:order-2" : ""}>
-                <div className="font-display text-4xl" style={{ color: "var(--violet)" }}>
-                  {String(i + 1).padStart(2, "0")}
+          {features.map((feature, i) =>
+            feature.wide ? (
+              <article key={feature.title}>
+                <FeatureCopy feature={feature} index={i} draft={draft} wide />
+                <div className="mt-8 lg:mt-12">
+                  <Screenshot n={feature.shot} />
                 </div>
-                <h3 className="mt-4 font-display text-2xl sm:text-[1.9rem] leading-[1.12] [text-wrap:balance]">
-                  {feature.title}
-                </h3>
-                <p className="mt-4 max-w-xl text-[1.0625rem] leading-[1.7] text-muted-foreground">
-                  {feature.body}
-                </p>
-                {feature.proof ? (
-                  <p
-                    className="mt-5 max-w-xl pl-4 border-l-2 text-[0.95rem] leading-relaxed text-ink"
-                    style={{ borderColor: "var(--violet)" }}
-                  >
-                    {feature.proof}
-                  </p>
-                ) : null}
-                {draft && feature.proof === "" ? (
-                  <p className="mt-5">
-                    <Open>Proof line, pending approval</Open>
-                  </p>
-                ) : null}
-              </div>
-              <Screenshot n={feature.shot} />
-            </article>
-          ))}
+              </article>
+            ) : (
+              <article
+                key={feature.title}
+                className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center"
+              >
+                <div className={i % 2 === 0 ? "lg:order-2" : ""}>
+                  <FeatureCopy feature={feature} index={i} draft={draft} />
+                </div>
+                <Screenshot n={feature.shot} />
+              </article>
+            ),
+          )}
         </div>
       </div>
     </section>
