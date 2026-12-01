@@ -45,7 +45,8 @@ const TRUST_LINE =
 /**
  * Screenshots. Put each image in /public/evi/ and set `src` (plus `alt`, and
  * `width`/`height` in pixels). Until then the page shows a labeled frame.
- * Images 2 to 4 are rendered from the SVGs in /design/evi/ with the site's fonts.
+ * Images 2 to 4 and the phone class view are rendered from the SVGs in /design/evi/
+ * with the site's fonts.
  */
 interface Shot {
   src: string;
@@ -105,12 +106,16 @@ const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
     ratio: "16 / 11",
   },
   5: {
-    src: "",
-    alt: "",
+    src: "/evi/class-view.webp",
+    alt: "Illustrative class dashboard with sample data for a course of six teams: 52 interviews submitted, 12 of them in the last 7 days. A Pain Scale breakdown shows most interviews at Nice to Have. A table lists each team's interview count, recent activity, spread of evidence and average Interview Score, with two teams highlighted as needing a conversation.",
+    width: 1672,
+    height: 941,
+    note: ILLUSTRATIVE,
     brief:
       "Cohort dashboard, full width: interview counts per team, how recently, who needs a conversation, and how the class is scoring",
     ratio: "16 / 9",
-    phone: { src: "", ratio: "4 / 5" },
+    // Same sample data, restacked for narrow screens. Source: /design/evi/class-view-phone.svg
+    phone: { src: "/evi/class-view-phone.webp", width: 1200, height: 1936, ratio: "1200 / 1936" },
   },
 };
 
