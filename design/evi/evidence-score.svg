@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
 <title id="title">Evi: Evidence Score</title>
-<desc id="desc">A five-step Pain Scale runs from Not a Problem to Hair on Fire, with 3/5 Nice to Have selected. Below it, a quote about calling patients supports the finding, while a polite reaction to a proposed solution is flagged as a supplied anchor.</desc>
+<desc id="desc">A five-step Pain Scale runs from Not a Problem to Hair on Fire, with 3/5 Nice to Have selected. Below it, a quote about calling patients supports the finding, while a polite reaction to a proposed solution is flagged as a possible false positive.</desc>
 <!-- Source for public/evi/evidence-score.webp. It is rendered with Fraunces, Inter and IBM Plex Mono.
      Do not serve this file directly: without those fonts the text reflows. -->
 <rect width="1600" height="1100" fill="#FFFFFF"/>
@@ -49,7 +49,8 @@
 <text x="144" y="898" class="serif" font-size="66" fill="#15131D">“We call patients</text>
 <text x="144" y="968" class="serif" font-size="66" fill="#15131D">ourselves.”</text>
 <rect x="820" y="681" width="680" height="318" rx="5" fill="#FFFFFF" stroke="#D40C55" stroke-width="3" stroke-dasharray="16 12"/>
-<text x="864" y="762" class="mono" font-size="56" font-weight="600" letter-spacing=".6" fill="#D40C55">SUPPLIED ANCHOR</text>
-<text x="864" y="869" class="serif" font-size="66" fill="#15131D">“That would be</text>
-<text x="864" y="946" class="serif" font-size="66" fill="#15131D">nice.”</text>
+<text x="864" y="758" class="mono" font-size="56" font-weight="600" letter-spacing=".6" fill="#D40C55">POSSIBLE FALSE</text>
+<text x="864" y="817" class="mono" font-size="56" font-weight="600" letter-spacing=".6" fill="#D40C55">POSITIVE</text>
+<text x="864" y="898" class="serif" font-size="66" fill="#15131D">“That would be</text>
+<text x="864" y="968" class="serif" font-size="66" fill="#15131D">nice.”</text>
 </svg>

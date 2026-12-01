@@ -3,7 +3,7 @@ import { z } from "zod";
 import { normalizeFrom } from "@/lib/form-helpers";
 
 // Lead capture for the /for-programs "Request a demo" form and the /evi
-// closed beta / demo form.
+// beta registration / demo form.
 //
 // Each submission is emailed via Resend (https://resend.com). Environment
 // variables (set them in Vercel → Project → Settings → Environment Variables):
@@ -126,7 +126,7 @@ export const submitLead = createServerFn({ method: "POST" })
     }),
   );
 
-// ─── /evi: closed beta applications and demo requests ────────────────────────
+// ─── /evi: beta registrations and demo requests ──────────────────────────────
 
 const eviRequestSchema = z.object({
   intent: z.enum(["beta", "demo"]),
@@ -147,7 +147,7 @@ const eviRequestSchema = z.object({
 export const submitEviRequest = createServerFn({ method: "POST" })
   .inputValidator(eviRequestSchema)
   .handler(async ({ data }) => {
-    const kind = data.intent === "beta" ? "Closed beta application" : "Demo request";
+    const kind = data.intent === "beta" ? "Beta registration" : "Demo request";
     const utm = Object.entries(data.utm)
       .filter(([key]) => /^utm_[a-z_]{1,40}$/.test(key))
       .slice(0, 10);

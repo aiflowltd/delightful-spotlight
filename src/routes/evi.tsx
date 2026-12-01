@@ -3,6 +3,7 @@ import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
 import { SocialLinks } from "@/components/SocialLinks";
 import { AudienceReel, type AudienceCard } from "@/components/AudienceReel";
+import { EviHeroLoop } from "@/components/EviHeroLoop";
 import { EviRequestForm } from "@/components/EviRequestForm";
 import {
   Accordion,
@@ -16,7 +17,7 @@ import { EVI_INTENT_LABEL, type EviIntent } from "@/lib/evi-intents";
 // LINKS
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** External application form. Leave empty to use the form at the bottom of this page. */
+/** External registration form. Leave empty to use the form at the bottom of this page. */
 const BETA_FORM_URL = "";
 /** Demo booking link. Leave empty to take demo requests through the form on this page. */
 const DEMO_URL = "";
@@ -40,13 +41,13 @@ const headlines: [lead: string, accent: string][] = [
 
 /** Pending Frank's approval of the exact sentence. */
 const TRUST_LINE =
-  "Built at the NYU Leslie Entrepreneurial Institute. Opening to a small group of outside programs for Spring 2027.";
+  "Built at the NYU Leslie Entrepreneurial Institute. Opening to a small group of NYU courses and programs for Spring 2027.";
 
 /**
- * Screenshots. Put each image in /public/evi/ and set `src` (plus `alt`, and
- * `width`/`height` in pixels). Until then the page shows a labeled frame.
- * Images 2 to 4 and the phone class view are rendered from the SVGs in /design/evi/
- * with the site's fonts.
+ * Images. Put each one in /public/evi/ and set `src` (plus `alt`, and `width`/`height`
+ * in pixels). A slot with no `src` shows a labeled frame. The images are rendered from
+ * the SVGs in /design/evi/ with the site's fonts. The hero is not an image: it is the
+ * animated loop in src/components/EviHeroLoop.tsx.
  */
 interface Shot {
   src: string;
@@ -66,16 +67,7 @@ interface Shot {
 /** Shown under images that are simplified redraws of a report, not captures. "" hides it. */
 const ILLUSTRATIVE = "Illustrative example";
 
-const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
-  1: {
-    src: "/evi/interview-report.webp",
-    alt: "Illustrative Evi interview report. Interview Score 3 out of 5, Provisional. Evidence Score 3 out of 5, Nice to Have. Below are three transcript lines, with the student's question “Would this save your staff time each week?” marked as a leading question.",
-    width: 1402,
-    height: 1122,
-    note: ILLUSTRATIVE,
-    brief: "One interview report, cropped to the two scores and the first line-by-line callouts",
-    ratio: "5 / 4",
-  },
+const shots: Record<2 | 3 | 4 | 5, Shot> = {
   2: {
     src: "/evi/line-by-line-feedback.webp",
     alt: "Illustrative line-by-line feedback. The student's question “Would this save your staff time each week?” is highlighted and noted as a leading question. A card titled Questions you could have asked lists “How do you handle reminders today?” and “When was the last reminder missed?”",
@@ -97,7 +89,7 @@ const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
   },
   4: {
     src: "/evi/evidence-score.webp",
-    alt: "Illustrative Evidence Score. A five-level Pain Scale runs from Not a Problem to Hair on Fire, with 3 out of 5, Nice to Have, selected. One customer quote, “We call patients ourselves,” is marked as supporting evidence. Another, “That would be nice,” is flagged as a supplied anchor.",
+    alt: "Illustrative Evidence Score. A five-level Pain Scale runs from Not a Problem to Hair on Fire, with 3 out of 5, Nice to Have, selected. One customer quote, “We call patients ourselves,” is marked as supporting evidence. Another, “That would be nice,” is flagged as a possible false positive.",
     width: 1600,
     height: 1100,
     note: ILLUSTRATIVE,
@@ -107,23 +99,25 @@ const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
   },
   5: {
     src: "/evi/class-view.webp",
-    alt: "Illustrative class dashboard with sample data for a course of six teams: 52 interviews submitted, 12 of them in the last 7 days. A Pain Scale breakdown shows most interviews at Nice to Have. A table lists each team's interview count, recent activity, spread of evidence and average Interview Score, with two teams highlighted as needing a conversation.",
-    width: 1672,
-    height: 941,
+    alt: "Illustrative class dashboard with sample data for a course of six teams: 52 interviews submitted, 12 of them in the last 7 days. A Pain Scale breakdown shows most interviews at Nice to Have. A summary notes that one team is pitching and one has not interviewed this week. A table lists each team's interview count, recent activity, spread of evidence and average Interview Score, with those two teams highlighted.",
+    width: 2400,
+    height: 1462,
     note: ILLUSTRATIVE,
     brief:
       "Cohort dashboard, full width: interview counts per team, how recently, who needs a conversation, and how the class is scoring",
-    ratio: "16 / 9",
+    ratio: "2400 / 1462",
     // Same sample data, restacked for narrow screens. Source: /design/evi/class-view-phone.svg
     phone: { src: "/evi/class-view-phone.webp", width: 1200, height: 1936, ratio: "1200 / 1936" },
   },
 };
 
 const problemLines = [
-  "You grade a brief, a slide, or a presentation. The conversation stays out of view.",
-  "Feedback on technique works one student at a time. Your class is bigger than that.",
-  "Students come back saying customers loved the idea. You cannot check.",
-  "AI makes the decks sharper. It does not make the discovery better.",
+  {
+    label: "Visibility",
+    line: "You grade a slide or a pitch. The conversation stays out of view.",
+  },
+  { label: "Verification", line: "Students say customers “loved” it. You cannot check." },
+  { label: "Scale", line: "You cannot coach every student on every interview." },
 ];
 
 interface Feature {
@@ -139,20 +133,20 @@ interface Feature {
 const features: Feature[] = [
   {
     title: "Line-by-line feedback on every interview",
-    body: "Evi reads the full transcript and marks the moments that mattered, such as a leading question or a pitch that slipped in. Every note quotes the student's own words. Each report includes questions they could have asked, written as a script for the next interview. Students have this feedback before they ever sit down with you.",
+    body: "Evi marks the moments that mattered in each transcript, such as a leading question or a pitch that slipped in. Every note quotes the student's own words, and each report ends with questions they could have asked.",
     shot: 2,
     // Awaiting approval: "In one fall 2026 class, 16 of 25 student reflections singled
     // out the line-level feedback and suggested questions."
     proof: "",
   },
   {
-    title: "An Interview Score for technique",
-    body: "Each interview gets a score from 1 to 5 for how it was run. Evi looks for open questions over leading ones, discovery over pitching, and past behavior over hypotheticals. Students see where they lost points and what to do differently next time.",
+    title: "An Interview Score for how the interview was run",
+    body: "A score from 1 to 5 for habits you already teach, such as open questions over leading ones, discovery over pitching, and past behavior over hypotheticals. Students see where they lost points and what to try next time.",
     shot: 3,
   },
   {
     title: "An Evidence Score that catches happy ears",
-    body: "Students hear what they hope to hear. Evi scores what the customer said on a five-level Pain Scale, from Not a Problem to Hair on Fire, and shows the quotes behind the score. It flags statements that sound like validation and may be false positives. When the deciding question was never asked, Evi says so.",
+    body: "Students hear what they hope to hear. Evi scores what the customer said on a five-level Pain Scale, from Not a Problem to Hair on Fire, shows the quotes behind the score, and flags polite answers that only sound like validation. It also checks whether the person interviewed fits the customer the team says it is targeting.",
     shot: 4,
     // Awaiting approval: "Founders who had reported more than 100 interviews saw on
     // first use that they had been pitching."
@@ -160,7 +154,7 @@ const features: Feature[] = [
   },
   {
     title: "Automatic counts for your class",
-    body: "Self-reported tallies are gone. The instructor dashboard shows how many real interviews each team has submitted, how recently, and how the class is scoring. You see who is doing the work and who needs a conversation, without opening a single transcript.",
+    body: "Self-reported tallies are gone. The dashboard shows how many real interviews each team has submitted, how recently, and how the class is scoring. You know who needs a conversation without opening a transcript.",
     shot: 5,
     wide: true,
     // Awaiting approval: "In one class pilot, the completion check caught two
@@ -246,8 +240,7 @@ const faqs: { q: string; a: string; note?: string }[] = [
   },
   {
     q: "Can students fake it or game it?",
-    a: "Evi checks that a submission is a real conversation and that quoted evidence appears in the transcript. It gives you a signal. It is not a proctor.",
-    note: "Confirm against current checks",
+    a: "Evi separates out summaries and email exchanges, so they are not counted as interviews. It does not yet check for AI-written transcripts. It gives you a signal. It is not a proctor.",
   },
   {
     q: "Does Evi replace instructor or coach feedback?",
@@ -255,7 +248,7 @@ const faqs: { q: string; a: string; note?: string }[] = [
   },
   {
     q: "Does Evi simulate customers?",
-    a: "No. Evi does not generate synthetic interviews or customer data. It scores real conversations with real people, and it points the AI at the student's technique.",
+    a: "No. Evi does not generate synthetic interviews or customer data. It scores real conversations with real people, and it points the AI at how the student ran the interview.",
   },
   {
     q: "How is student and interviewee data handled?",
@@ -267,7 +260,7 @@ const faqs: { q: string; a: string; note?: string }[] = [
   },
   {
     q: "What does the beta include, and what does it cost?",
-    a: "The Spring 2027 beta is free for accepted programs. It includes group onboarding, instructor dashboard access, and regular office hours. In return we ask for feedback.",
+    a: "The Spring 2027 beta is open to NYU courses and programs, and it is free. It includes group onboarding, instructor dashboard access, and regular office hours. In return we ask for feedback. If you teach elsewhere, you can still register and we will be in touch when it opens to other schools.",
     note: "Confirm terms",
   },
 ];
@@ -367,7 +360,7 @@ function Open({ children }: { children: ReactNode }) {
   );
 }
 
-function Screenshot({ n, eager = false }: { n: keyof typeof shots; eager?: boolean }) {
+function Screenshot({ n }: { n: keyof typeof shots }) {
   const shot = shots[n];
   if (shot.src) {
     return (
@@ -386,7 +379,7 @@ function Screenshot({ n, eager = false }: { n: keyof typeof shots; eager?: boole
             alt={shot.alt}
             width={shot.width}
             height={shot.height}
-            loading={eager ? "eager" : "lazy"}
+            loading="lazy"
             className="w-full h-auto rounded-sm border shadow-[0_12px_32px_-12px_rgba(20,20,40,0.25)]"
             style={RULE}
           />
@@ -462,7 +455,7 @@ function Hero({
             {TRUST_LINE} {draft ? <Open>NYU wording sign-off</Open> : null}
           </p>
         </div>
-        <Screenshot n={1} eager />
+        <EviHeroLoop note={ILLUSTRATIVE} />
       </div>
     </section>
   );
@@ -477,19 +470,16 @@ function Problem() {
         </h2>
         <div className="lg:pt-2">
           <ul className="border-t" style={{ borderColor: "#d9d6e0" }}>
-            {problemLines.map((line, i) => (
+            {problemLines.map((item) => (
               <li
-                key={line}
-                className="flex gap-5 border-b py-5 text-[1.0625rem] sm:text-lg leading-snug text-ink"
+                key={item.label}
+                className="grid sm:grid-cols-[8.5rem_1fr] gap-1.5 sm:gap-5 border-b py-5"
                 style={{ borderColor: "#d9d6e0" }}
               >
-                <span
-                  className="font-mono text-xs leading-7 text-muted-foreground"
-                  aria-hidden="true"
-                >
-                  {String(i + 1).padStart(2, "0")}
+                <span className="chip sm:pt-1.5">{item.label}</span>
+                <span className="text-[1.0625rem] sm:text-lg leading-snug text-ink">
+                  {item.line}
                 </span>
-                <span>{line}</span>
               </li>
             ))}
           </ul>
@@ -560,7 +550,7 @@ function FeatureCopy({
   );
 }
 
-function Features({ draft }: { draft: boolean }) {
+function Features({ draft, beta, demo }: { draft: boolean; beta: Cta; demo: Cta }) {
   return (
     <section className="border-b" style={RULE}>
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
@@ -588,6 +578,23 @@ function Features({ draft }: { draft: boolean }) {
               </article>
             ),
           )}
+        </div>
+
+        <div
+          className="mt-16 lg:mt-24 flex flex-col md:flex-row md:items-center md:justify-between gap-6 border-2 p-6 sm:p-8"
+          style={{ borderColor: "var(--ink)" }}
+        >
+          <p className="font-display text-2xl sm:text-[1.75rem] leading-snug tracking-tight text-ink">
+            Teaching customer discovery at NYU this spring?
+          </p>
+          <div className="flex flex-wrap items-center gap-3 md:shrink-0">
+            <CtaLink cta={beta} className={btnPrimary} style={{ background: "var(--violet)" }}>
+              {EVI_INTENT_LABEL.beta}
+            </CtaLink>
+            <CtaLink cta={demo} className={btnSecondary} style={{ borderColor: "var(--ink)" }}>
+              {EVI_INTENT_LABEL.demo}
+            </CtaLink>
+          </div>
         </div>
       </div>
     </section>
@@ -772,8 +779,12 @@ function ClosingCta({
             Bring Evi to your Spring 2027 class
           </h2>
           <p className="mt-5 max-w-xl text-lg opacity-85">
-            We are onboarding a small group of courses and programs before spring discovery modules
-            begin. Tell us about your program and we will be in touch.
+            We are onboarding a small group of NYU courses and programs before spring discovery
+            modules begin. Tell us about your course and we will be in touch.
+          </p>
+          <p className="mt-4 max-w-xl text-[15px] text-white/85">
+            Teaching somewhere else? Register anyway and we will reach out when the beta opens to
+            other schools.
           </p>
           {showBeta || showDemo ? (
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -889,7 +900,7 @@ function EviPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteNav cta={{ label: EVI_INTENT_LABEL.beta, mobileLabel: "Apply", ...beta }} />
+      <SiteNav cta={{ label: EVI_INTENT_LABEL.beta, mobileLabel: "Register", ...beta }} />
       {draft ? (
         <div
           className="border-b px-6 py-2 text-center font-mono text-xs"
@@ -901,7 +912,7 @@ function EviPage() {
       <main>
         <Hero headline={headline} beta={beta} demo={demo} draft={draft} />
         <Problem />
-        <Features draft={draft} />
+        <Features draft={draft} beta={beta} demo={demo} />
         <Audiences />
         <HowItWorks />
         <Proof draft={draft} />

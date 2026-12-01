@@ -3,6 +3,6 @@
 export type EviIntent = "beta" | "demo";
 
 export const EVI_INTENT_LABEL: Record<EviIntent, string> = {
-  beta: "Apply for the closed beta",
+  beta: "Register for the beta",
   demo: "Book a demo",
 };

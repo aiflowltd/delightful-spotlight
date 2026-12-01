@@ -31,7 +31,7 @@ function Field({
 }
 
 /**
- * Closed beta application / demo request for the Evi page.
+ * Beta registration / demo request for the Evi page.
  * `intents` lists what this form handles; with both, a switch at the top picks one.
  */
 export function EviRequestForm({
@@ -91,7 +91,7 @@ export function EviRequestForm({
         <h3 className="font-display text-2xl leading-snug">Thanks. We will be in touch.</h3>
         <p className="mt-2 text-[15px] text-muted-foreground">
           {intent === "beta"
-            ? "Your application for the Spring 2027 closed beta is in."
+            ? "Your registration for the Spring 2027 beta is in."
             : "Your demo request is in."}
         </p>
       </div>
