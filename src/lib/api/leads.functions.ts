@@ -3,7 +3,7 @@ import { z } from "zod";
 import { normalizeFrom } from "@/lib/form-helpers";
 
 // Lead capture for the /for-programs "Request a demo" form and the /evi
-// beta registration / demo form.
+// demo request form.
 //
 // Each submission is emailed via Resend (https://resend.com). Environment
 // variables (set them in Vercel → Project → Settings → Environment Variables):
@@ -126,10 +126,9 @@ export const submitLead = createServerFn({ method: "POST" })
     }),
   );
 
-// ─── /evi: beta registrations and demo requests ──────────────────────────────
+// ─── /evi: demo requests, with an optional cohort application ────────────────
 
 const eviRequestSchema = z.object({
-  intent: z.enum(["beta", "demo"]),
   name: z.string().trim().min(1).max(200),
   email: z.string().trim().email().max(320),
   institution: z.string().trim().min(1).max(200),
@@ -137,6 +136,8 @@ const eviRequestSchema = z.object({
   program: z.string().trim().min(1).max(300),
   size: z.string().trim().min(1).max(200),
   moduleStart: z.string().trim().min(1).max(200),
+  // Ticked when the visitor also wants to apply for the Spring 2027 cohort.
+  applyForCohort: z.boolean().optional().default(false),
   newsletter: z.boolean().optional().default(false),
   // utm_* parameters the visitor arrived with, passed through from the page URL.
   utm: z.record(z.string().max(300)).optional().default({}),
@@ -147,15 +148,17 @@ const eviRequestSchema = z.object({
 export const submitEviRequest = createServerFn({ method: "POST" })
   .inputValidator(eviRequestSchema)
   .handler(async ({ data }) => {
-    const kind = data.intent === "beta" ? "Beta registration" : "Demo request";
+    const applying = data.applyForCohort;
     const utm = Object.entries(data.utm)
       .filter(([key]) => /^utm_[a-z_]{1,40}$/.test(key))
       .slice(0, 10);
     return notify({
-      subject: `Evi ${kind.toLowerCase()}: ${data.name} (${data.institution})`,
-      intro: `${kind} from the Evi page.`,
+      subject: `Evi demo request${applying ? " and cohort application" : ""}: ${data.name} (${data.institution})`,
+      intro: applying
+        ? "Demo request from the Evi page. They also want to apply for the Spring 2027 cohort."
+        : "Demo request from the Evi page.",
       rows: [
-        ["Request", kind],
+        ["Spring 2027 cohort", applying ? "Yes, wants to apply" : "No"],
         ["Name", data.name],
         ["Email", data.email],
         ["Institution", data.institution],

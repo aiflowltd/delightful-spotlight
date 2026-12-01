@@ -4,27 +4,23 @@ import { SiteNav } from "@/components/SiteNav";
 import { SocialLinks } from "@/components/SocialLinks";
 import { AudienceReel, type AudienceCard } from "@/components/AudienceReel";
 import { EviHeroLoop } from "@/components/EviHeroLoop";
-import { EviRequestForm } from "@/components/EviRequestForm";
+import { EviDemoForm } from "@/components/EviDemoForm";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { EVI_INTENT_LABEL, type EviIntent } from "@/lib/evi-intents";
+import { EVI_CTA } from "@/lib/evi-cta";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LINKS
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** External registration form. Leave empty to use the form at the bottom of this page. */
-const BETA_FORM_URL = "";
-/** Demo booking link. Leave empty to take demo requests through the form on this page. */
-const DEMO_URL = "";
 /** For Educators & Accelerators newsletter. The link stays hidden while this is empty. */
 const NEWSLETTER_URL = "";
 /** Shown in the footer. Leave empty to hide. */
-const CONTACT_EMAIL = "darren.yee@nyu.edu";
+const CONTACT_EMAIL = "";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CONTENT
@@ -255,20 +251,14 @@ const faqs: { q: string; a: string; note?: string }[] = [
   },
   {
     q: "How is student and interviewee data handled?",
-    // To be written after NYU counsel review: where transcripts are stored, who can
+    // To be written after counsel review: where transcripts are stored, who can
     // see them, which AI provider processes them, whether data trains any model, and
     // consent expectations. Do not claim certifications.
     a: "",
-    note: "Answer to be written after NYU counsel review",
-  },
-  {
-    q: "What does the beta include, and what does it cost?",
-    a: "The Spring 2027 beta is open to NYU courses and programs, and it is free. It includes group onboarding, instructor dashboard access, and regular office hours. In return we ask for feedback. If you teach elsewhere, you can still register and we will be in touch when it opens to other schools.",
-    note: "Confirm terms",
+    note: "Answer to be written after counsel review",
   },
 ];
 
-const FOOTER_LINE = "Evi is developed at the NYU Leslie Entrepreneurial Institute.";
 /** Ownership and copyright line, once the wording is settled. */
 const FOOTER_LEGAL_LINE = "";
 
@@ -307,47 +297,25 @@ const btnPrimary =
 const btnSecondary =
   "inline-flex items-center justify-center px-5 py-2.5 border-2 text-base font-medium text-ink transition-colors hover:bg-[var(--violet-tint)]";
 
-/** Where a call to action goes: an outside form, or the form on this page. */
-interface Cta {
-  href: string;
-  external: boolean;
-  onClick?: () => void;
-}
-
-/** Carry the visitor's utm_* parameters through to an outside form. */
-function withUtm(url: string, utm: Record<string, string>) {
-  try {
-    const target = new URL(url);
-    for (const [key, value] of Object.entries(utm)) {
-      if (!target.searchParams.has(key)) target.searchParams.set(key, value);
-    }
-    return target.toString();
-  } catch {
-    return url;
-  }
-}
-
-function CtaLink({
-  cta,
-  className,
-  style,
-  children,
-}: {
-  cta: Cta;
-  className: string;
-  style?: React.CSSProperties;
-  children: ReactNode;
-}) {
+/**
+ * The page's two calls to action. Both jump to the demo form at the bottom; "Apply"
+ * also ticks the form's cohort box.
+ */
+function CtaButtons({ onApply }: { onApply: () => void }) {
   return (
-    <a
-      href={cta.href}
-      onClick={cta.onClick}
-      {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={className}
-      style={style}
-    >
-      {children}
-    </a>
+    <>
+      <a href="#demo" className={btnPrimary} style={{ background: "var(--violet)" }}>
+        {EVI_CTA.demo}
+      </a>
+      <a
+        href="#demo"
+        onClick={onApply}
+        className={btnSecondary}
+        style={{ borderColor: "var(--ink)" }}
+      >
+        {EVI_CTA.apply}
+      </a>
+    </>
   );
 }
 
@@ -419,17 +387,7 @@ function Screenshot({ n }: { n: keyof typeof shots }) {
   );
 }
 
-function Hero({
-  headline,
-  beta,
-  demo,
-  draft,
-}: {
-  headline: number;
-  beta: Cta;
-  demo: Cta;
-  draft: boolean;
-}) {
+function Hero({ headline, onApply }: { headline: number; onApply: () => void }) {
   const [lead, accent] = headlines[headline] ?? headlines[0];
   return (
     <section className="border-b" style={RULE}>
@@ -447,12 +405,7 @@ function Hero({
             interview. You get a live count of who is doing the work.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <CtaLink cta={beta} className={btnPrimary} style={{ background: "var(--violet)" }}>
-              {EVI_INTENT_LABEL.beta}
-            </CtaLink>
-            <CtaLink cta={demo} className={btnSecondary} style={{ borderColor: "var(--ink)" }}>
-              {EVI_INTENT_LABEL.demo}
-            </CtaLink>
+            <CtaButtons onApply={onApply} />
           </div>
           <p className="mt-8 max-w-xl font-mono text-xs leading-relaxed text-muted-foreground [text-wrap:balance]">
             {TRUST_LINE}
@@ -560,7 +513,7 @@ function FeatureCopy({
   );
 }
 
-function Features({ draft, beta, demo }: { draft: boolean; beta: Cta; demo: Cta }) {
+function Features({ draft, onApply }: { draft: boolean; onApply: () => void }) {
   return (
     <section className="border-b" style={RULE}>
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
@@ -595,15 +548,10 @@ function Features({ draft, beta, demo }: { draft: boolean; beta: Cta; demo: Cta 
           style={{ borderColor: "var(--ink)" }}
         >
           <p className="font-display text-2xl sm:text-[1.75rem] leading-snug tracking-tight text-ink">
-            Teaching customer discovery at NYU this spring?
+            Teaching customer discovery this spring?
           </p>
           <div className="flex flex-wrap items-center gap-3 md:shrink-0">
-            <CtaLink cta={beta} className={btnPrimary} style={{ background: "var(--violet)" }}>
-              {EVI_INTENT_LABEL.beta}
-            </CtaLink>
-            <CtaLink cta={demo} className={btnSecondary} style={{ borderColor: "var(--ink)" }}>
-              {EVI_INTENT_LABEL.demo}
-            </CtaLink>
+            <CtaButtons onApply={onApply} />
           </div>
         </div>
       </div>
@@ -755,32 +703,17 @@ function Faq({ draft }: { draft: boolean }) {
 }
 
 function ClosingCta({
-  beta,
-  demo,
-  formIntents,
-  intent,
-  onIntentChange,
+  applying,
+  onApplyingChange,
   utm,
 }: {
-  beta: Cta;
-  demo: Cta;
-  formIntents: EviIntent[];
-  intent: EviIntent;
-  onIntentChange: (intent: EviIntent) => void;
+  applying: boolean;
+  onApplyingChange: (applying: boolean) => void;
   utm: Record<string, string>;
 }) {
-  const hasForm = formIntents.length > 0;
-  // Buttons here are for whatever is handled off the page; the form covers the rest.
-  const showBeta = !formIntents.includes("beta");
-  const showDemo = !formIntents.includes("demo");
-
   return (
-    <section id="apply" style={{ background: "var(--violet)" }}>
-      <div
-        className={`mx-auto max-w-6xl px-6 py-20 lg:py-24 text-white ${
-          hasForm ? "grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-start" : ""
-        }`}
-      >
+    <section id="demo" style={{ background: "var(--violet)" }}>
+      <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24 text-white grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-start">
         <div>
           <h2
             className="font-display text-4xl sm:text-5xl leading-[1.05] tracking-tight [text-wrap:balance]"
@@ -789,34 +722,10 @@ function ClosingCta({
             Bring Evi to your Spring 2027 class
           </h2>
           <p className="mt-5 max-w-xl text-lg opacity-85">
-            We are onboarding a small group of NYU courses and programs before spring discovery
-            modules begin. Tell us about your course and we will be in touch.
+            Book a demo and we will walk you through Evi with your course in mind. We are opening to
+            a select group of courses and programs for Spring 2027, and you can apply in the same
+            form.
           </p>
-          <p className="mt-4 max-w-xl text-[15px] text-white/85">
-            Teaching somewhere else? Register anyway and we will reach out when the beta opens to
-            other schools.
-          </p>
-          {showBeta || showDemo ? (
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              {showBeta ? (
-                <CtaLink
-                  cta={beta}
-                  className="inline-flex items-center justify-center px-5 py-3 bg-white text-base font-medium transition hover:bg-white/90"
-                  style={{ color: "var(--violet)" }}
-                >
-                  {EVI_INTENT_LABEL.beta}
-                </CtaLink>
-              ) : null}
-              {showDemo ? (
-                <CtaLink
-                  cta={demo}
-                  className="inline-flex items-center justify-center px-5 py-2.5 border-2 border-white text-base font-medium text-white transition-colors hover:bg-white/10"
-                >
-                  {EVI_INTENT_LABEL.demo}
-                </CtaLink>
-              ) : null}
-            </div>
-          ) : null}
           {NEWSLETTER_URL ? (
             <p className="mt-8 text-[15px] text-white/85">
               Not ready yet?{" "}
@@ -831,39 +740,39 @@ function ClosingCta({
             </p>
           ) : null}
         </div>
-        {hasForm ? (
-          <EviRequestForm
-            intents={formIntents}
-            intent={intent}
-            onIntentChange={onIntentChange}
-            utm={utm}
-          />
-        ) : null}
+        <EviDemoForm applying={applying} onApplyingChange={onApplyingChange} utm={utm} />
       </div>
     </section>
   );
 }
 
 function Footer({ draft }: { draft: boolean }) {
+  // The left side only exists once there is a legal line or a contact address to show.
+  const hasNotes = Boolean(FOOTER_LEGAL_LINE || CONTACT_EMAIL || draft);
   return (
     <footer>
-      <div className="mx-auto max-w-6xl px-6 py-12 flex flex-col md:flex-row gap-6 md:items-center md:justify-between text-sm text-muted-foreground">
-        <div className="space-y-1">
-          <p>{FOOTER_LINE}</p>
-          {FOOTER_LEGAL_LINE ? <p>{FOOTER_LEGAL_LINE}</p> : null}
-          {draft && !FOOTER_LEGAL_LINE ? (
-            <p>
-              <Open>Ownership and copyright line</Open>
-            </p>
-          ) : null}
-          {CONTACT_EMAIL ? (
-            <p>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-foreground">
-                {CONTACT_EMAIL}
-              </a>
-            </p>
-          ) : null}
-        </div>
+      <div
+        className={`mx-auto max-w-6xl px-6 py-12 flex flex-col md:flex-row gap-6 md:items-center text-sm text-muted-foreground ${
+          hasNotes ? "md:justify-between" : "md:justify-end"
+        }`}
+      >
+        {hasNotes ? (
+          <div className="space-y-1">
+            {FOOTER_LEGAL_LINE ? <p>{FOOTER_LEGAL_LINE}</p> : null}
+            {draft && !FOOTER_LEGAL_LINE ? (
+              <p>
+                <Open>Ownership and copyright line</Open>
+              </p>
+            ) : null}
+            {CONTACT_EMAIL ? (
+              <p>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-foreground">
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+            ) : null}
+          </div>
+        ) : null}
         <div className="flex flex-wrap items-center gap-6">
           <Link to="/" className="hover:text-foreground">
             The Discovery Ladder
@@ -893,24 +802,14 @@ function EviPage() {
     return { utm, draft: params.has("draft"), headline: Number(params.get("h") ?? 1) - 1 };
   }, [searchStr]);
 
-  const [intent, setIntent] = useState<EviIntent>("beta");
-
-  // A call to action with no outside link falls back to the form on this page.
-  const formIntents: EviIntent[] = [
-    ...(BETA_FORM_URL ? [] : (["beta"] as const)),
-    ...(DEMO_URL ? [] : (["demo"] as const)),
-  ];
-  const cta = (kind: EviIntent, url: string): Cta =>
-    url
-      ? { href: withUtm(url, utm), external: true }
-      : { href: "#apply", external: false, onClick: () => setIntent(kind) };
-  const beta = cta("beta", BETA_FORM_URL);
-  const demo = cta("demo", DEMO_URL);
-  const formIntent = formIntents.includes(intent) ? intent : (formIntents[0] ?? "beta");
+  // Whether the form's "apply for the Spring 2027 cohort" box is ticked. It lives here so
+  // the "Apply" buttons higher up the page can tick it on the way down.
+  const [applying, setApplying] = useState(false);
+  const apply = () => setApplying(true);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteNav cta={{ label: EVI_INTENT_LABEL.beta, mobileLabel: "Register", ...beta }} />
+      <SiteNav cta={{ label: EVI_CTA.demo, mobileLabel: "Demo", href: "#demo" }} />
       {draft ? (
         <div
           className="border-b px-6 py-2 text-center font-mono text-xs"
@@ -920,21 +819,14 @@ function EviPage() {
         </div>
       ) : null}
       <main>
-        <Hero headline={headline} beta={beta} demo={demo} draft={draft} />
+        <Hero headline={headline} onApply={apply} />
         <Problem />
-        <Features draft={draft} beta={beta} demo={demo} />
+        <Features draft={draft} onApply={apply} />
         <Audiences />
         <HowItWorks />
         <Proof draft={draft} />
         <Faq draft={draft} />
-        <ClosingCta
-          beta={beta}
-          demo={demo}
-          formIntents={formIntents}
-          intent={formIntent}
-          onIntentChange={setIntent}
-          utm={utm}
-        />
+        <ClosingCta applying={applying} onApplyingChange={setApplying} utm={utm} />
       </main>
       <Footer draft={draft} />
     </div>

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { submitEviRequest } from "@/lib/api/leads.functions";
-import { EVI_INTENT_LABEL, type EviIntent } from "@/lib/evi-intents";
+import { EVI_CTA } from "@/lib/evi-cta";
 import { EMAIL_HINT, friendlyError, isValidEmail } from "@/lib/form-helpers";
 
 const field =
@@ -31,18 +31,17 @@ function Field({
 }
 
 /**
- * Beta registration / demo request for the Evi page.
- * `intents` lists what this form handles; with both, a switch at the top picks one.
+ * The demo request form at the bottom of the Evi page. One checkbox lets the visitor
+ * apply for the Spring 2027 cohort at the same time; the page controls it so the
+ * "Apply" buttons higher up can tick it.
  */
-export function EviRequestForm({
-  intents,
-  intent,
-  onIntentChange,
+export function EviDemoForm({
+  applying,
+  onApplyingChange,
   utm,
 }: {
-  intents: EviIntent[];
-  intent: EviIntent;
-  onIntentChange: (intent: EviIntent) => void;
+  applying: boolean;
+  onApplyingChange: (applying: boolean) => void;
   utm: Record<string, string>;
 }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -63,7 +62,6 @@ export function EviRequestForm({
     try {
       await submitEviRequest({
         data: {
-          intent,
           name: text("name"),
           email: text("email"),
           institution: text("institution"),
@@ -71,6 +69,7 @@ export function EviRequestForm({
           program: text("program"),
           size: text("size"),
           moduleStart: text("moduleStart"),
+          applyForCohort: applying,
           newsletter: form.get("newsletter") === "on",
           utm,
           website: text("website"),
@@ -90,8 +89,8 @@ export function EviRequestForm({
       <div className={card} role="status">
         <h3 className="font-display text-2xl leading-snug">Thanks. We will be in touch.</h3>
         <p className="mt-2 text-[15px] text-muted-foreground">
-          {intent === "beta"
-            ? "Your registration for the Spring 2027 beta is in."
+          {applying
+            ? "Your demo request and your application for the Spring 2027 cohort are in."
             : "Your demo request is in."}
         </p>
       </div>
@@ -99,35 +98,10 @@ export function EviRequestForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className={card} aria-label={EVI_INTENT_LABEL[intent]}>
-      {intents.length > 1 ? (
-        <fieldset>
-          <legend className="sr-only">What would you like to do?</legend>
-          <div className="grid grid-cols-2 border-2" style={{ borderColor: "var(--ink)" }}>
-            {intents.map((option) => (
-              <label
-                key={option}
-                className={`flex items-center justify-center px-3 py-2.5 text-center text-sm font-medium leading-tight cursor-pointer transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--violet)] ${
-                  intent === option ? "text-white" : "text-ink hover:bg-[var(--violet-tint)]"
-                }`}
-                style={intent === option ? { background: "var(--ink)" } : undefined}
-              >
-                <input
-                  type="radio"
-                  name="intent"
-                  value={option}
-                  checked={intent === option}
-                  onChange={() => onIntentChange(option)}
-                  className="sr-only"
-                />
-                {EVI_INTENT_LABEL[option]}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      ) : (
-        <h3 className="font-display text-2xl leading-snug">{EVI_INTENT_LABEL[intent]}</h3>
-      )}
+    <form onSubmit={handleSubmit} className={card} aria-labelledby="evi-demo-form-title">
+      <h3 id="evi-demo-form-title" className="font-display text-2xl leading-snug">
+        {EVI_CTA.demo}
+      </h3>
 
       <div className="mt-6 grid sm:grid-cols-2 gap-x-4 gap-y-4">
         <Field label="Name" name="name" autoComplete="name" />
@@ -169,14 +143,26 @@ export function EviRequestForm({
         />
       </div>
 
-      <label className="mt-5 flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
-        <input
-          type="checkbox"
-          name="newsletter"
-          className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--violet)]"
-        />
-        <span>Send me the For Educators &amp; Accelerators newsletter (optional)</span>
-      </label>
+      <div className="mt-6 space-y-3">
+        <label className="flex items-start gap-2.5 text-[15px] font-medium text-ink cursor-pointer">
+          <input
+            type="checkbox"
+            name="applyForCohort"
+            checked={applying}
+            onChange={(e) => onApplyingChange(e.target.checked)}
+            className="mt-1 h-4 w-4 shrink-0 accent-[var(--violet)]"
+          />
+          <span>I would also like to apply for the Spring 2027 cohort</span>
+        </label>
+        <label className="flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
+          <input
+            type="checkbox"
+            name="newsletter"
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--violet)]"
+          />
+          <span>Send me the For Educators &amp; Accelerators newsletter (optional)</span>
+        </label>
+      </div>
 
       <button
         type="submit"
@@ -184,7 +170,7 @@ export function EviRequestForm({
         className="mt-6 w-full px-5 py-3 text-white text-base font-medium transition-opacity hover:opacity-90 disabled:opacity-60"
         style={{ background: "var(--violet)" }}
       >
-        {status === "sending" ? "Sending…" : EVI_INTENT_LABEL[intent]}
+        {status === "sending" ? "Sending…" : EVI_CTA.demo}
       </button>
       {status === "error" ? (
         <p className="mt-3 text-sm" style={{ color: "var(--red)" }} role="alert">
