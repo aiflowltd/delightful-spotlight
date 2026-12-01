@@ -32,16 +32,16 @@ const CONTACT_EMAIL = "darren.yee@nyu.edu";
 // every unfilled slot marked in place.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Hero headline. The page shows the first; /evi?h=2 and /evi?h=3 show the alternates. */
+/** Hero headline. The page shows the first; /evi?h=2, ?h=3 and ?h=4 show the alternates. */
 const headlines: [lead: string, accent: string][] = [
+  ["Customer discovery interviews,", "graded."],
   ["You assign the interviews.", "Evi reads every one."],
   ["Grade the interview,", "not the slide about it."],
   ["See what happened", "in the interview."],
 ];
 
-/** Pending Frank's approval of the exact sentence. */
-const TRUST_LINE =
-  "Built at the NYU Leslie Entrepreneurial Institute. Opening to a small group of NYU courses and programs for Spring 2027.";
+/** The small line under the hero buttons. */
+const TRUST_LINE = "Opening to a select group of courses and programs for Spring 2027.";
 
 /**
  * Images. Put each one in /public/evi/ and set `src` (plus `alt`, and `width`/`height`
@@ -111,14 +111,17 @@ const shots: Record<2 | 3 | 4 | 5, Shot> = {
   },
 };
 
-const problemLines = [
-  {
-    label: "Visibility",
-    line: "You grade a slide or a pitch. The conversation stays out of view.",
-  },
-  { label: "Verification", line: "Students say customers “loved” it. You cannot check." },
-  { label: "Scale", line: "You cannot coach every student on every interview." },
+/** Section 2. The problem, stated plainly, then what Evi does about it in one sentence. */
+const PROBLEM_LEAD = [
+  "Customer discovery is a core part of the entrepreneurship curriculum.",
+  "But instructors rarely know three things.",
 ];
+const problemQuestions = [
+  "Did the interview really happen?",
+  "Did the student run it well?",
+  "Did the student hear what the customer actually said?",
+];
+const SOLUTION_LINE = "Evi makes every interview auditable, actionable, and graded in detail.";
 
 interface Feature {
   title: string;
@@ -231,8 +234,8 @@ const faqs: { q: string; a: string; note?: string }[] = [
     a: "They record the conversation with a notetaker or their meeting tool, with the interviewee's consent, and paste the transcript into Evi.",
   },
   {
-    q: "Is the score a grade?",
-    a: "No. The scores are feedback for the student and a signal for you. What counts toward a grade is your call. One simple setup is to grade on completed interviews and use the scores for coaching.",
+    q: "Do the scores count toward the course grade?",
+    a: "That is your call. Evi grades the interview. The scores are feedback for the student and a signal for you. One simple setup is to grade the course on completed interviews and use the scores for coaching.",
   },
   {
     q: "Will hard scores discourage students?",
@@ -451,8 +454,8 @@ function Hero({
               {EVI_INTENT_LABEL.demo}
             </CtaLink>
           </div>
-          <p className="mt-8 max-w-md font-mono text-xs leading-relaxed text-muted-foreground">
-            {TRUST_LINE} {draft ? <Open>NYU wording sign-off</Open> : null}
+          <p className="mt-8 max-w-xl font-mono text-xs leading-relaxed text-muted-foreground [text-wrap:balance]">
+            {TRUST_LINE}
           </p>
         </div>
         <EviHeroLoop note={ILLUSTRATIVE} />
@@ -464,32 +467,39 @@ function Hero({
 function Problem() {
   return (
     <section className="border-b" style={{ ...RULE, background: TINT }}>
-      <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24 grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-start">
-        <h2 className="font-display font-semibold text-[2.25rem] sm:text-[3.1rem] leading-[1] tracking-[-0.035em] [text-wrap:balance]">
-          The interview is the assignment. It is also the part you never see.
-        </h2>
-        <div className="lg:pt-2">
-          <ul className="border-t" style={{ borderColor: "#d9d6e0" }}>
-            {problemLines.map((item) => (
+      <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+        <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-16 items-start">
+          <h2 className="font-display font-semibold text-[2rem] sm:text-[2.6rem] leading-[1.06] tracking-[-0.03em] [text-wrap:balance]">
+            {PROBLEM_LEAD[0]}{" "}
+            <span className="block mt-3 sm:mt-4 text-muted-foreground">{PROBLEM_LEAD[1]}</span>
+          </h2>
+          <ol className="border-t lg:mt-2" style={{ borderColor: "#d9d6e0" }}>
+            {problemQuestions.map((question, i) => (
               <li
-                key={item.label}
-                className="grid sm:grid-cols-[8.5rem_1fr] gap-1.5 sm:gap-5 border-b py-5"
+                key={question}
+                className="flex items-baseline gap-5 border-b py-5 sm:py-6"
                 style={{ borderColor: "#d9d6e0" }}
               >
-                <span className="chip sm:pt-1.5">{item.label}</span>
-                <span className="text-[1.0625rem] sm:text-lg leading-snug text-ink">
-                  {item.line}
+                <span
+                  className="font-display text-2xl sm:text-[1.75rem] w-6 shrink-0"
+                  style={{ color: "var(--violet)" }}
+                  aria-hidden="true"
+                >
+                  {i + 1}
+                </span>
+                <span className="font-display text-[1.4rem] sm:text-[1.75rem] leading-[1.15] tracking-tight text-ink">
+                  {question}
                 </span>
               </li>
             ))}
-          </ul>
-          <p
-            className="mt-9 pl-5 border-l-4 font-display text-2xl sm:text-[1.9rem] leading-snug tracking-tight"
-            style={{ borderColor: "var(--violet)", color: "var(--violet)" }}
-          >
-            Evi starts from the transcript.
-          </p>
+          </ol>
         </div>
+        <p
+          className="mt-12 lg:mt-16 max-w-4xl pl-5 sm:pl-6 border-l-4 font-display font-medium text-[1.7rem] sm:text-[2.4rem] leading-[1.12] tracking-[-0.02em] [text-wrap:balance]"
+          style={{ borderColor: "var(--violet)", color: "var(--violet)" }}
+        >
+          {SOLUTION_LINE}
+        </p>
       </div>
     </section>
   );
