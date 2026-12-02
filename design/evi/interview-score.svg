@@ -15,28 +15,28 @@
 <text x="138" y="775" class="serif" font-size="255" font-weight="700" fill="#15131D">3/5</text>
 <text x="758" y="237" class="sans" font-size="60" font-weight="550" fill="#15131D">Open questions,</text>
 <text x="758" y="308" class="sans" font-size="60" font-weight="550" fill="#15131D">no selling</text>
-<rect x="758" y="340" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
-<rect x="893" y="340" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
-<rect x="1028" y="340" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="758" y="340" width="121" height="51" rx="3" fill="#57068C" stroke="#57068C" stroke-width="2"/>
+<rect x="893" y="340" width="121" height="51" rx="3" fill="#57068C" stroke="#57068C" stroke-width="2"/>
+<rect x="1028" y="340" width="121" height="51" rx="3" fill="#57068C" stroke="#57068C" stroke-width="2"/>
 <rect x="1163" y="340" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
 <rect x="1298" y="340" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
 <line x1="758" y1="438" x2="1500" y2="438" stroke="#E0DFE3" stroke-width="2"/>
 <text x="758" y="516" class="sans" font-size="60" font-weight="550" fill="#15131D">Past behavior</text>
-<rect x="758" y="548" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
-<rect x="893" y="548" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
-<rect x="1028" y="548" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
-<rect x="1163" y="548" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="758" y="548" width="121" height="51" rx="3" fill="#57068C" stroke="#57068C" stroke-width="2"/>
+<rect x="893" y="548" width="121" height="51" rx="3" fill="#57068C" stroke="#57068C" stroke-width="2"/>
+<rect x="1028" y="548" width="121" height="51" rx="3" fill="#57068C" stroke="#57068C" stroke-width="2"/>
+<rect x="1163" y="548" width="121" height="51" rx="3" fill="#57068C" stroke="#57068C" stroke-width="2"/>
 <rect x="1298" y="548" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
 <line x1="758" y1="646" x2="1500" y2="646" stroke="#E0DFE3" stroke-width="2"/>
 <rect x="736" y="684" width="764" height="323" rx="5" fill="#F5F0FB"/>
-<rect x="736" y="684" width="6" height="323" fill="#5D3092"/>
+<rect x="736" y="684" width="6" height="323" fill="#57068C"/>
 <text x="758" y="752" class="sans" font-size="56" font-weight="650" fill="#15131D">Discovery, not pitching</text>
-<rect x="758" y="784" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
-<rect x="893" y="784" width="121" height="51" rx="3" fill="#5D3092" stroke="#5D3092" stroke-width="2"/>
+<rect x="758" y="784" width="121" height="51" rx="3" fill="#57068C" stroke="#57068C" stroke-width="2"/>
+<rect x="893" y="784" width="121" height="51" rx="3" fill="#57068C" stroke="#57068C" stroke-width="2"/>
 <rect x="1028" y="784" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
 <rect x="1163" y="784" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
 <rect x="1298" y="784" width="121" height="51" rx="3" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
-<text x="758" y="904" class="sans" font-size="56" font-weight="550" fill="#5D3092">Ask how they handle it</text>
-<text x="758" y="966" class="sans" font-size="56" font-weight="550" fill="#5D3092">before you pitch.</text>
+<text x="758" y="904" class="sans" font-size="56" font-weight="550" fill="#57068C">Ask how they handle it</text>
+<text x="758" y="966" class="sans" font-size="56" font-weight="550" fill="#57068C">before you pitch.</text>
 </g>
 </svg>

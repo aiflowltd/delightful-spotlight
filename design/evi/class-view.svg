@@ -46,16 +46,16 @@
 <text x="2078" y="528" class="sans" font-size="36" font-weight="600" fill="#0A5E99">Not a</text>
 <text x="2078" y="572" class="sans" font-size="36" font-weight="600" fill="#0A5E99">Problem</text>
 <rect x="72" y="634" width="2256" height="128" rx="6" fill="#F3EEFA"/>
-<text x="106" y="688" class="sans" font-size="36" font-weight="500" fill="#4A2380">5 teams submitted interviews this week, and 2 have reached 10 interviews.</text>
-<text x="106" y="738" class="sans" font-size="36" font-weight="500" fill="#4A2380">One team is pitching instead of discovering, and one has not interviewed this week.</text>
+<text x="106" y="688" class="sans" font-size="36" font-weight="500" fill="#330662">5 teams submitted interviews this week, and 2 have reached 10 interviews.</text>
+<text x="106" y="738" class="sans" font-size="36" font-weight="500" fill="#330662">One team is pitching instead of discovering, and one has not interviewed this week.</text>
 <text x="72" y="842" class="sans" font-size="54" font-weight="700" fill="#15131D">Team Activity</text>
 <text x="110" y="898" class="mono" font-size="30" font-weight="500" letter-spacing="1.5" fill="#56555C">TEAM</text><text x="560" y="898" class="mono" font-size="30" font-weight="500" letter-spacing="1.5" fill="#56555C">INTERVIEWS</text>
 <text x="1330" y="898" text-anchor="middle" class="mono" font-size="30" font-weight="500" letter-spacing="1.5" fill="#56555C">LAST 7 DAYS</text><text x="1700" y="898" text-anchor="middle" class="mono" font-size="30" font-weight="500" letter-spacing="1.5" fill="#56555C">EVIDENCE</text>
 <text x="2296" y="898" text-anchor="end" class="mono" font-size="30" font-weight="500" letter-spacing="1.5" fill="#56555C">INTERVIEW SCORE</text>
 <line x1="72" y1="920" x2="2328" y2="920" stroke="#E0DFE3" stroke-width="2"/>
-<rect x="72" y="921" width="2256" height="78" fill="#F3EEFA"/><rect x="72" y="921" width="8" height="78" fill="#5D3092"/>
+<rect x="72" y="921" width="2256" height="78" fill="#F3EEFA"/><rect x="72" y="921" width="8" height="78" fill="#57068C"/>
 <text x="110" y="975" class="sans" font-size="42" font-weight="600" fill="#15131D">IntakePilot</text>
-<rect x="560" y="949" width="480" height="22" rx="4" fill="#5D3092"/>
+<rect x="560" y="949" width="480" height="22" rx="4" fill="#57068C"/>
 <text x="1068" y="975" class="sans" font-size="42" font-weight="600" fill="#15131D">12</text>
 <text x="1330" y="975" text-anchor="middle" class="sans" font-size="42" font-weight="500" fill="#56555C">4</text>
 <rect x="1562" y="978" width="44" height="6" rx="2" fill="#D40C55"/>
@@ -71,7 +71,7 @@
 <text x="2296" y="975" text-anchor="end" class="sans" font-size="42" font-weight="600" fill="#15131D">2.1<tspan font-weight="500" fill="#8A8893">/5</tspan></text>
 <line x1="72" y1="1000" x2="2328" y2="1000" stroke="#E0DFE3" stroke-width="2"/>
 <text x="110" y="1055" class="sans" font-size="42" font-weight="600" fill="#15131D">RelayHealth</text>
-<rect x="560" y="1029" width="440" height="22" rx="4" fill="#5D3092"/>
+<rect x="560" y="1029" width="440" height="22" rx="4" fill="#57068C"/>
 <text x="1068" y="1055" class="sans" font-size="42" font-weight="600" fill="#15131D">11</text>
 <text x="1330" y="1055" text-anchor="middle" class="sans" font-size="42" font-weight="500" fill="#56555C">3</text>
 <rect x="1562" y="1061" width="44" height="3" rx="2" fill="#C9C6D3"/>
@@ -87,7 +87,7 @@
 <text x="2296" y="1055" text-anchor="end" class="sans" font-size="42" font-weight="600" fill="#15131D">3.1<tspan font-weight="500" fill="#8A8893">/5</tspan></text>
 <line x1="72" y1="1080" x2="2328" y2="1080" stroke="#E0DFE3" stroke-width="2"/>
 <text x="110" y="1135" class="sans" font-size="42" font-weight="600" fill="#15131D">FieldGuide</text>
-<rect x="560" y="1109" width="360" height="22" rx="4" fill="#5D3092"/>
+<rect x="560" y="1109" width="360" height="22" rx="4" fill="#57068C"/>
 <text x="1068" y="1135" class="sans" font-size="42" font-weight="600" fill="#15131D">9</text>
 <text x="1330" y="1135" text-anchor="middle" class="sans" font-size="42" font-weight="500" fill="#56555C">2</text>
 <rect x="1562" y="1141" width="44" height="3" rx="2" fill="#C9C6D3"/>
@@ -103,7 +103,7 @@
 <text x="2296" y="1135" text-anchor="end" class="sans" font-size="42" font-weight="600" fill="#15131D">3.4<tspan font-weight="500" fill="#8A8893">/5</tspan></text>
 <line x1="72" y1="1160" x2="2328" y2="1160" stroke="#E0DFE3" stroke-width="2"/>
 <text x="110" y="1215" class="sans" font-size="42" font-weight="600" fill="#15131D">SupplySet</text>
-<rect x="560" y="1189" width="320" height="22" rx="4" fill="#5D3092"/>
+<rect x="560" y="1189" width="320" height="22" rx="4" fill="#57068C"/>
 <text x="1068" y="1215" class="sans" font-size="42" font-weight="600" fill="#15131D">8</text>
 <text x="1330" y="1215" text-anchor="middle" class="sans" font-size="42" font-weight="500" fill="#56555C">2</text>
 <rect x="1562" y="1221" width="44" height="3" rx="2" fill="#C9C6D3"/>
@@ -119,7 +119,7 @@
 <text x="2296" y="1215" text-anchor="end" class="sans" font-size="42" font-weight="600" fill="#15131D">3.6<tspan font-weight="500" fill="#8A8893">/5</tspan></text>
 <line x1="72" y1="1240" x2="2328" y2="1240" stroke="#E0DFE3" stroke-width="2"/>
 <text x="110" y="1295" class="sans" font-size="42" font-weight="600" fill="#15131D">PatchTrail</text>
-<rect x="560" y="1269" width="280" height="22" rx="4" fill="#5D3092"/>
+<rect x="560" y="1269" width="280" height="22" rx="4" fill="#57068C"/>
 <text x="1068" y="1295" class="sans" font-size="42" font-weight="600" fill="#15131D">7</text>
 <text x="1330" y="1295" text-anchor="middle" class="sans" font-size="42" font-weight="500" fill="#56555C">1</text>
 <rect x="1562" y="1298" width="44" height="6" rx="2" fill="#D40C55"/>
@@ -134,9 +134,9 @@
 <text x="1816" y="1291" text-anchor="middle" class="sans" font-size="24" font-weight="600" fill="#15131D">1</text>
 <text x="2296" y="1295" text-anchor="end" class="sans" font-size="42" font-weight="600" fill="#15131D">3.9<tspan font-weight="500" fill="#8A8893">/5</tspan></text>
 <line x1="72" y1="1320" x2="2328" y2="1320" stroke="#E0DFE3" stroke-width="2"/>
-<rect x="72" y="1321" width="2256" height="78" fill="#F3EEFA"/><rect x="72" y="1321" width="8" height="78" fill="#5D3092"/>
+<rect x="72" y="1321" width="2256" height="78" fill="#F3EEFA"/><rect x="72" y="1321" width="8" height="78" fill="#57068C"/>
 <text x="110" y="1375" class="sans" font-size="42" font-weight="600" fill="#15131D">BeaconDesk</text>
-<rect x="560" y="1349" width="200" height="22" rx="4" fill="#5D3092"/>
+<rect x="560" y="1349" width="200" height="22" rx="4" fill="#57068C"/>
 <text x="1068" y="1375" class="sans" font-size="42" font-weight="600" fill="#15131D">5</text>
 <text x="1330" y="1375" text-anchor="middle" class="sans" font-size="42" font-weight="500" fill="#56555C">0</text>
 <rect x="1562" y="1381" width="44" height="3" rx="2" fill="#C9C6D3"/>

@@ -21,7 +21,7 @@ const HOLD: Record<Phase, number> = { transcript: 3000, notes: 3500, scores: 400
 
 const INK = "#15131D";
 const MUTED = "#56555C";
-const VIOLET = "#5D3092";
+const VIOLET = "#57068C"; // NYU Violet
 const FLAG = "#B00B46";
 
 /** Interviews submitted per team. Tagged teams are the ones that need a conversation. */

@@ -11,8 +11,8 @@
   <rect x="100" y="221" width="776" height="178" rx="4" fill="#F0E9F8"/>
   <text x="126" y="295" font-family="'Fraunces', Georgia, serif" font-size="59" fill="#15131D">“Would this save your staff</text>
   <text x="126" y="367" font-family="'Fraunces', Georgia, serif" font-size="59" fill="#15131D">time each week?”</text>
-  <path d="M 164 399 L 164 448 L 213 448" stroke="#5D3092" stroke-width="4" fill="none"/>
-  <text x="236" y="463" font-family="'Inter', Arial, sans-serif" font-size="56" font-weight="650" fill="#5D3092">“Would this save…”</text>
+  <path d="M 164 399 L 164 448 L 213 448" stroke="#57068C" stroke-width="4" fill="none"/>
+  <text x="236" y="463" font-family="'Inter', Arial, sans-serif" font-size="56" font-weight="650" fill="#57068C">“Would this save…”</text>
   <text x="236" y="535" font-family="'Inter', Arial, sans-serif" font-size="56" fill="#56555C">Leading question</text>
 
   <line x1="100" y1="580" x2="876" y2="580" stroke="#E0DFE3" stroke-width="2"/>
@@ -28,7 +28,7 @@
 
   <!-- A quiet, editorial question card. Widened so the heading and questions sit inside it. -->
   <rect x="920" y="135" width="580" height="830" rx="4" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
-  <rect x="920" y="135" width="8" height="830" fill="#5D3092"/>
+  <rect x="920" y="135" width="8" height="830" fill="#57068C"/>
   <text x="966" y="222" font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="57" fill="#15131D">Questions you</text>
   <text x="966" y="287" font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="57" fill="#15131D">could have asked</text>
   <line x1="966" y1="330" x2="1452" y2="330" stroke="#E0DFE3" stroke-width="2"/>
