@@ -64,8 +64,8 @@ const people: Person[] = [
         </p>
         <p>
           Early versions of the framework were formalized into Evi, a web app that other classrooms
-          and programs can adopt. Today Evi is an interview grader focused on delivering Level 1 of
-          the Discovery Ladder, and it will continue to develop up the ladder.
+          and programs can adopt. Today Evi grades founders' customer interviews at Level 1 of the
+          Discovery Ladder, and Darren is building it out to cover the higher levels.
         </p>
         <p>
           Earlier in his career, Darren co-founded Acculis, a construction tech startup (Techstars
