@@ -7,11 +7,19 @@ import { Link, useLocation } from "@tanstack/react-router";
 const sectionLinks = [{ href: "/#framework", label: "Framework" }];
 
 const pageLinks = [
+  { to: "/evi", label: "Evi" },
   { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },
 ] as const;
 
-type Cta = { label: string; href: string; external?: boolean };
+type Cta = {
+  label: string;
+  href: string;
+  external?: boolean;
+  /** Short label for small screens. Without it the button only shows from `md` up. */
+  mobileLabel?: string;
+  onClick?: () => void;
+};
 
 const DEFAULT_CTA: Cta = { label: "Get the framework", href: "/#get" };
 
@@ -35,34 +43,45 @@ export function SiteNav({ cta = DEFAULT_CTA }: { cta?: Cta }) {
             <div className="font-display text-base">The Discovery Ladder</div>
           </div>
         </Link>
-        <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
-          {sectionLinks.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-foreground transition-colors">
-              {l.label}
-            </a>
-          ))}
-          {pageLinks.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className={
-                pathname === l.to || pathname.startsWith(`${l.to}/`)
-                  ? "text-foreground transition-colors"
-                  : "hover:text-foreground transition-colors"
-              }
-            >
-              {l.label}
-            </Link>
-          ))}
+        <div className="flex items-center gap-7">
+          <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
+            {sectionLinks.map((l) => (
+              <a key={l.href} href={l.href} className="hover:text-foreground transition-colors">
+                {l.label}
+              </a>
+            ))}
+            {pageLinks.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className={
+                  pathname === l.to || pathname.startsWith(`${l.to}/`)
+                    ? "text-foreground transition-colors"
+                    : "hover:text-foreground transition-colors"
+                }
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
           <a
             href={cta.href}
+            onClick={cta.onClick}
             {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="px-3 py-1.5 rounded-sm text-white text-sm"
+            aria-label={cta.mobileLabel ? cta.label : undefined}
+            className={`${cta.mobileLabel ? "inline-flex" : "hidden md:inline-flex"} px-3 py-1.5 rounded-sm text-white text-sm`}
             style={{ background: "var(--violet)" }}
           >
-            {cta.label}
+            {cta.mobileLabel ? (
+              <>
+                <span className="md:hidden">{cta.mobileLabel}</span>
+                <span className="hidden md:inline">{cta.label}</span>
+              </>
+            ) : (
+              cta.label
+            )}
           </a>
-        </nav>
+        </div>
       </div>
     </header>
   );

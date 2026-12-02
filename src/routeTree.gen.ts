@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as EviRouteImport } from './routes/evi'
 import { Route as ForProgramsRouteImport } from './routes/for-programs'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogIntroducingEviRouteImport } from './routes/blog.introducing-evi'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EviRoute = EviRouteImport.update({
+  id: '/evi',
+  path: '/evi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForProgramsRoute = ForProgramsRouteImport.update({
@@ -56,6 +62,7 @@ const BlogTheSlideRoute = BlogTheSlideRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/evi': typeof EviRoute
   '/for-programs': typeof ForProgramsRoute
   '/blog/introducing-evi': typeof BlogIntroducingEviRoute
   '/blog/the-discovery-ladder': typeof BlogTheDiscoveryLadderRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/evi': typeof EviRoute
   '/for-programs': typeof ForProgramsRoute
   '/blog/introducing-evi': typeof BlogIntroducingEviRoute
   '/blog/the-discovery-ladder': typeof BlogTheDiscoveryLadderRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/evi': typeof EviRoute
   '/for-programs': typeof ForProgramsRoute
   '/blog/introducing-evi': typeof BlogIntroducingEviRoute
   '/blog/the-discovery-ladder': typeof BlogTheDiscoveryLadderRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/evi'
     | '/for-programs'
     | '/blog/introducing-evi'
     | '/blog/the-discovery-ladder'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/evi'
     | '/for-programs'
     | '/blog/introducing-evi'
     | '/blog/the-discovery-ladder'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/evi'
     | '/for-programs'
     | '/blog/introducing-evi'
     | '/blog/the-discovery-ladder'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  EviRoute: typeof EviRoute
   ForProgramsRoute: typeof ForProgramsRoute
   BlogIntroducingEviRoute: typeof BlogIntroducingEviRoute
   BlogTheDiscoveryLadderRoute: typeof BlogTheDiscoveryLadderRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evi': {
+      id: '/evi'
+      path: '/evi'
+      fullPath: '/evi'
+      preLoaderRoute: typeof EviRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/for-programs': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  EviRoute: EviRoute,
   ForProgramsRoute: ForProgramsRoute,
   BlogIntroducingEviRoute: BlogIntroducingEviRoute,
   BlogTheDiscoveryLadderRoute: BlogTheDiscoveryLadderRoute,

@@ -240,7 +240,8 @@ function StructuralIdeas() {
 
 function DRMSection() {
   return (
-    <section id="evi" className="border-b" style={{ borderColor: "var(--rule)" }}>
+    // The whole tile is one link to the Evi page: the button's ::after covers the section.
+    <section id="evi" className="group relative border-b" style={{ borderColor: "var(--rule)" }}>
       <div className="mx-auto max-w-6xl px-6 py-24 grid lg:grid-cols-[1fr_1fr] gap-14 lg:gap-12 items-center">
         <div>
 
@@ -283,6 +284,14 @@ function DRMSection() {
               );
             })}
           </div>
+
+          <Link
+            to="/evi"
+            className="mt-8 inline-flex items-center px-5 py-2.5 border-2 text-base font-medium text-ink transition-colors group-hover:bg-[var(--violet-tint)] after:absolute after:inset-0 after:z-40"
+            style={{ borderColor: "var(--ink)" }}
+          >
+            See Evi for educators and accelerators →
+          </Link>
         </div>
 
         <EviCards />
@@ -363,6 +372,7 @@ function Footer() {
     <footer>
       <div className="mx-auto max-w-6xl px-6 py-12 flex flex-col md:flex-row gap-6 md:items-center md:justify-end text-sm text-muted-foreground">
         <div className="flex flex-wrap items-center gap-6">
+          <Link to="/evi" className="hover:text-foreground">Evi</Link>
           <Link to="/blog" className="hover:text-foreground">Blog</Link>
           <Link to="/about" className="hover:text-foreground">About</Link>
           <span className="hidden sm:block h-4 w-px" style={{ background: "var(--rule)" }} />
