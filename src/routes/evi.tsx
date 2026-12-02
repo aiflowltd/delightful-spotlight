@@ -107,7 +107,7 @@ const shots: Record<2 | 3 | 4 | 5, Shot> = {
   },
 };
 
-/** Section 2. The problem, stated plainly, then what Evi does about it in one sentence. */
+/** Section 2. The problem, stated plainly: three things an instructor cannot tell today. */
 const PROBLEM_LEAD = [
   "Customer discovery is a core part of the entrepreneurship curriculum.",
   "But instructors rarely know three things.",
@@ -117,7 +117,30 @@ const problemQuestions = [
   "Did the student run it well?",
   "Did the student hear what the customer actually said?",
 ];
-const SOLUTION_LINE = "Evi makes every interview auditable, actionable, and graded in detail.";
+
+/**
+ * Section 3. The solution. The headline reads "Evi makes every interview <word>, <word>,
+ * and <word>." Each answer below takes the question at the same position in
+ * `problemQuestions`, so keep the two lists in the same order.
+ */
+const SOLUTION_LEAD = "Evi makes every interview";
+const solutionAnswers = [
+  {
+    word: "auditable",
+    title: "Tracked customer discovery interviews",
+    body: "Each interview is uploaded as a transcript and counted automatically. You see how many every team has done and how recently. Summaries and email exchanges are not counted.",
+  },
+  {
+    word: "actionable",
+    title: "Training on discovery best practices",
+    body: "Students get line-by-line feedback on their own words and an Interview Score for how they ran the conversation. Each report ends with questions to ask next time.",
+  },
+  {
+    word: "graded in detail",
+    title: "Clear score on customer need",
+    body: "An Evidence Score places what the customer said on a five-level Pain Scale and shows the quotes behind it. Polite answers that only sound like validation are flagged.",
+  },
+];
 
 interface Feature {
   title: string;
@@ -447,12 +470,52 @@ function Problem() {
             ))}
           </ol>
         </div>
-        <p
-          className="mt-12 lg:mt-16 max-w-4xl pl-5 sm:pl-6 border-l-4 font-display font-medium text-[1.7rem] sm:text-[2.4rem] leading-[1.12] tracking-[-0.02em] [text-wrap:balance]"
-          style={{ borderColor: "var(--violet)", color: "var(--violet)" }}
+      </div>
+    </section>
+  );
+}
+
+/** A lighter violet for the dark solution band, where the brand violet is too dim to read. */
+const VIOLET_ON_INK = "#CDB8F4";
+
+function Solution() {
+  const [first, second, third] = solutionAnswers;
+  const mark = { color: VIOLET_ON_INK };
+  return (
+    <section style={{ background: "var(--ink)" }}>
+      <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24 text-white">
+        <h2
+          className="max-w-4xl font-display font-medium text-[2rem] sm:text-[2.75rem] leading-[1.08] tracking-[-0.025em] [text-wrap:balance]"
+          style={{ color: "white" }}
         >
-          {SOLUTION_LINE}
-        </p>
+          {SOLUTION_LEAD} <span style={mark}>{first.word}</span>,{" "}
+          <span style={mark}>{second.word}</span>, and <span style={mark}>{third.word}</span>.
+        </h2>
+        <ol className="mt-12 lg:mt-16 grid md:grid-cols-3 border-t border-white/20">
+          {solutionAnswers.map((answer, i) => (
+            <li
+              key={answer.title}
+              className={`py-8 md:py-9 md:px-8 md:first:pl-0 md:last:pr-0 border-white/20 ${
+                i < solutionAnswers.length - 1 ? "border-b md:border-b-0 md:border-r" : ""
+              }`}
+            >
+              {/* The question this answers, numbered as in the section above. */}
+              <p className="flex items-baseline gap-3 text-sm leading-snug text-white/65 md:min-h-[3.25rem]">
+                <span className="font-display text-2xl" style={mark} aria-hidden="true">
+                  {i + 1}
+                </span>
+                {problemQuestions[i]}
+              </p>
+              <h3
+                className="mt-5 font-display text-[1.6rem] leading-[1.15] [text-wrap:balance]"
+                style={{ color: "white" }}
+              >
+                {answer.title}
+              </h3>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-white/75">{answer.body}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -821,6 +884,7 @@ function EviPage() {
       <main>
         <Hero headline={headline} onApply={apply} />
         <Problem />
+        <Solution />
         <Features draft={draft} onApply={apply} />
         <Audiences />
         <HowItWorks />
