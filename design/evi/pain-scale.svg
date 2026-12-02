@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1440" viewBox="0 0 1600 1440" role="img" aria-label="The Pain Scale, from top to bottom: 5 Hair on Fire, 4 Incremental Improvement, 3 Nice to Have, 2 Latent, 1 Not a Problem.">
-<!-- Source for public/evi/pain-scale.webp. It is rendered with NYU Perstare. That font is not kept in this project:
-     its license does not allow sharing it. Do not serve this file directly. -->
+<!-- Source for public/evi/pain-scale.webp. It is rendered with Fraunces, Inter and IBM Plex Mono.
+     Do not serve this file directly: without those fonts the text reflows. -->
 <rect width="1600" height="1440" fill="#FFFFFF"/>
 <style>
-.sans,.serif,.mono,.type{font-family:'NYU Perstare',Arial,sans-serif}
+.sans{font-family:'Inter',Arial,sans-serif}
+.serif{font-family:'Fraunces',Georgia,serif;font-variation-settings:'opsz' 72}
+.mono{font-family:'IBM Plex Mono','Liberation Mono',monospace}
 </style>
-<text x="80" y="112" class="mono" font-size="44" letter-spacing="3" fill="#15131D" font-weight="500">PAIN SCALE</text>
-<text x="1520" y="112" text-anchor="end" class="mono" font-size="38" letter-spacing="2" fill="#56555C" font-weight="500">HOW MUCH THE CUSTOMER NEEDS IT</text>
+<text x="80" y="112" class="mono" font-size="44" font-weight="600" letter-spacing="3" fill="#15131D">PAIN SCALE</text>
+<text x="1520" y="112" text-anchor="end" class="mono" font-size="38" font-weight="500" letter-spacing="2" fill="#56555C">HOW MUCH THE CUSTOMER NEEDS IT</text>
 <rect x="80" y="170" width="1440" height="222" rx="8" fill="#FDECF2" stroke="#F3B6CB" stroke-width="2"/>
 <rect x="80" y="170" width="26" height="222" rx="8" fill="#D40C55"/><rect x="93" y="170" width="13" height="222" fill="#D40C55"/>
-<text x="212" y="321" text-anchor="middle" class="serif" font-size="118" fill="#B00B46" font-weight="800">5</text>
-<text x="330" y="303" class="sans" font-size="62" fill="#15131D" font-weight="500">Hair on Fire</text>
+<text x="212" y="321" text-anchor="middle" class="serif" font-size="118" font-weight="700" fill="#B00B46">5</text>
+<text x="330" y="303" class="sans" font-size="62" font-weight="600" fill="#15131D">Hair on Fire</text>
 <circle cx="1254" cy="281" r="19" fill="#D40C55"/>
 <circle cx="1308" cy="281" r="19" fill="#D40C55"/>
 <circle cx="1362" cy="281" r="19" fill="#D40C55"/>
@@ -18,8 +20,8 @@
 <circle cx="1470" cy="281" r="19" fill="#D40C55"/>
 <rect x="80" y="412" width="1440" height="222" rx="8" fill="#FFF0E3" stroke="#F6C9A3" stroke-width="2"/>
 <rect x="80" y="412" width="26" height="222" rx="8" fill="#F06A00"/><rect x="93" y="412" width="13" height="222" fill="#F06A00"/>
-<text x="212" y="563" text-anchor="middle" class="serif" font-size="118" fill="#B84E00" font-weight="800">4</text>
-<text x="330" y="545" class="sans" font-size="62" fill="#15131D" font-weight="500">Incremental Improvement</text>
+<text x="212" y="563" text-anchor="middle" class="serif" font-size="118" font-weight="700" fill="#B84E00">4</text>
+<text x="330" y="545" class="sans" font-size="62" font-weight="600" fill="#15131D">Incremental Improvement</text>
 <circle cx="1254" cy="523" r="19" fill="#F06A00"/>
 <circle cx="1308" cy="523" r="19" fill="#F06A00"/>
 <circle cx="1362" cy="523" r="19" fill="#F06A00"/>
@@ -27,8 +29,8 @@
 <circle cx="1470" cy="523" r="17" fill="none" stroke="#F6C9A3" stroke-width="4"/>
 <rect x="80" y="654" width="1440" height="222" rx="8" fill="#FFF6D8" stroke="#F2D98A" stroke-width="2"/>
 <rect x="80" y="654" width="26" height="222" rx="8" fill="#FDB913"/><rect x="93" y="654" width="13" height="222" fill="#FDB913"/>
-<text x="212" y="805" text-anchor="middle" class="serif" font-size="118" fill="#8A6100" font-weight="800">3</text>
-<text x="330" y="787" class="sans" font-size="62" fill="#15131D" font-weight="500">Nice to Have</text>
+<text x="212" y="805" text-anchor="middle" class="serif" font-size="118" font-weight="700" fill="#8A6100">3</text>
+<text x="330" y="787" class="sans" font-size="62" font-weight="600" fill="#15131D">Nice to Have</text>
 <circle cx="1254" cy="765" r="19" fill="#FDB913"/>
 <circle cx="1308" cy="765" r="19" fill="#FDB913"/>
 <circle cx="1362" cy="765" r="19" fill="#FDB913"/>
@@ -36,8 +38,8 @@
 <circle cx="1470" cy="765" r="17" fill="none" stroke="#F2D98A" stroke-width="4"/>
 <rect x="80" y="896" width="1440" height="222" rx="8" fill="#E3F7F1" stroke="#9FDCCB" stroke-width="2"/>
 <rect x="80" y="896" width="26" height="222" rx="8" fill="#00B18F"/><rect x="93" y="896" width="13" height="222" fill="#00B18F"/>
-<text x="212" y="1047" text-anchor="middle" class="serif" font-size="118" fill="#00715B" font-weight="800">2</text>
-<text x="330" y="1029" class="sans" font-size="62" fill="#15131D" font-weight="500">Latent</text>
+<text x="212" y="1047" text-anchor="middle" class="serif" font-size="118" font-weight="700" fill="#00715B">2</text>
+<text x="330" y="1029" class="sans" font-size="62" font-weight="600" fill="#15131D">Latent</text>
 <circle cx="1254" cy="1007" r="19" fill="#00B18F"/>
 <circle cx="1308" cy="1007" r="19" fill="#00B18F"/>
 <circle cx="1362" cy="1007" r="17" fill="none" stroke="#9FDCCB" stroke-width="4"/>
@@ -45,8 +47,8 @@
 <circle cx="1470" cy="1007" r="17" fill="none" stroke="#9FDCCB" stroke-width="4"/>
 <rect x="80" y="1138" width="1440" height="222" rx="8" fill="#E6F4FE" stroke="#A9D6F7" stroke-width="2"/>
 <rect x="80" y="1138" width="26" height="222" rx="8" fill="#0B9EFA"/><rect x="93" y="1138" width="13" height="222" fill="#0B9EFA"/>
-<text x="212" y="1289" text-anchor="middle" class="serif" font-size="118" fill="#0A5E99" font-weight="800">1</text>
-<text x="330" y="1271" class="sans" font-size="62" fill="#15131D" font-weight="500">Not a Problem</text>
+<text x="212" y="1289" text-anchor="middle" class="serif" font-size="118" font-weight="700" fill="#0A5E99">1</text>
+<text x="330" y="1271" class="sans" font-size="62" font-weight="600" fill="#15131D">Not a Problem</text>
 <circle cx="1254" cy="1249" r="19" fill="#0B9EFA"/>
 <circle cx="1308" cy="1249" r="17" fill="none" stroke="#A9D6F7" stroke-width="4"/>
 <circle cx="1362" cy="1249" r="17" fill="none" stroke="#A9D6F7" stroke-width="4"/>

@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from "react";
+import { Fragment, useMemo, type ReactNode } from "react";
 import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -36,15 +36,20 @@ const headlines: [lead: string, accent: string][] = [
   ["See what happened", "in the interview."],
 ];
 
-/** The small line under the hero buttons. */
+/** Under the headline. The second sentence sits on its own line. */
+const HERO_SUB = [
+  "Evi is a web application that gives students feedback on customer interviews and tracks performance for instructors.",
+  "Built by entrepreneurial educators for entrepreneurial educators.",
+];
+
+/** The small line under the hero button. */
 const TRUST_LINE = "Opening to a select group of courses and programs for Spring 2027.";
 
 /**
  * Images. Put each one in /public/evi/ and set `src` (plus `alt`, and `width`/`height`
  * in pixels). A slot with no `src` shows a labeled frame. The images are rendered from
- * the SVGs in /design/evi/ in NYU Perstare, which is not kept in this project (see the
- * note in styles.css). The hero is not an image: it is the animated loop in
- * src/components/EviHeroLoop.tsx. Slot 1 sits in the solution section.
+ * the SVGs in /design/evi/ with the site's fonts. The hero is not an image: it is the
+ * animated loop in src/components/EviHeroLoop.tsx. Slot 1 sits in the solution section.
  */
 interface Shot {
   src: string;
@@ -55,14 +60,9 @@ interface Shot {
   brief: string;
   /** Shape of the empty frame. */
   ratio: string;
-  /** Small line under the image, for example to mark a redrawn example. */
-  note?: string;
   /** Optional taller version of the image, shown instead on screens under 768px. */
   phone?: { src: string; width?: number; height?: number; ratio: string };
 }
-
-/** Shown under images that are simplified redraws of a report, not captures. "" hides it. */
-const ILLUSTRATIVE = "Illustrative example";
 
 const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
   1: {
@@ -78,7 +78,6 @@ const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
     alt: "Illustrative line-by-line feedback. The student's question “Would this save your staff time each week?” is highlighted and noted as a leading question. A card titled Questions you could have asked lists “How do you handle reminders today?” and “When was the last reminder missed?”",
     width: 1600,
     height: 1100,
-    note: ILLUSTRATIVE,
     brief:
       "Transcript callouts with a quoted moment, plus the “Questions you could have asked” list",
     ratio: "16 / 11",
@@ -88,7 +87,6 @@ const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
     alt: "Illustrative Interview Score of 3 out of 5, with ratings for three areas: Open questions, no selling; Past behavior; and Discovery, not pitching. The weakest area carries the advice “Ask how they handle it before you pitch.”",
     width: 1600,
     height: 1100,
-    note: ILLUSTRATIVE,
     brief: "Interview Score panel with the per-area ratings",
     ratio: "16 / 11",
   },
@@ -97,7 +95,6 @@ const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
     alt: "Illustrative Evidence Score. A five-level Pain Scale runs from Not a Problem to Hair on Fire, with 3 out of 5, Nice to Have, selected. One customer quote, “We call patients ourselves,” is marked as supporting evidence. Another, “That would be nice,” is flagged as a possible false positive.",
     width: 1600,
     height: 1100,
-    note: ILLUSTRATIVE,
     brief:
       "Evidence Score with the Pain Scale level, the supporting quotes, and one flagged false positive",
     ratio: "16 / 11",
@@ -107,7 +104,6 @@ const shots: Record<1 | 2 | 3 | 4 | 5, Shot> = {
     alt: "Illustrative class dashboard with sample data for a course of six teams: 52 interviews submitted, 12 of them in the last 7 days. A Pain Scale breakdown shows most interviews at Nice to Have. A summary notes that one team is pitching and one has not interviewed this week. A table lists each team's interview count, recent activity, spread of evidence and average Interview Score, with those two teams highlighted.",
     width: 2400,
     height: 1462,
-    note: ILLUSTRATIVE,
     brief:
       "Cohort dashboard, full width: interview counts per team, how recently, who needs a conversation, and how the class is scoring",
     ratio: "2400 / 1462",
@@ -151,15 +147,16 @@ const solutionAnswers = [
   },
 ];
 
-interface Feature {
+interface Point {
   title: string;
   /** Detail the solution section above does not already give. */
   body: string;
-  shot: 2 | 3 | 4 | 5;
-  /** Stack the copy above the image and give the image the full width. */
-  wide?: boolean;
   /** Optional proof line under the copy. Only fill in once Darren has approved it. */
   proof?: string;
+}
+
+interface Feature extends Point {
+  shot: 2 | 3 | 4;
 }
 
 /** Section 4. What students see: the report on each interview. */
@@ -187,23 +184,20 @@ const studentFeatures: Feature[] = [
   },
 ];
 
-/** Section 5. What instructors see: the class view, plus the weekly digest (no image). */
-const instructorFeatures: Feature[] = [
+/** Section 5. What instructors see: two points side by side, then the class view (slot 5). */
+const instructorPoints: Point[] = [
   {
     title: "Automatic counts for your class",
     body: "Self-reported tallies are gone. See how the class is scoring, and who needs a conversation, without opening a transcript.",
-    shot: 5,
-    wide: true,
     // Awaiting approval: "In one class pilot, the completion check caught two
     // five-minute interviews and one that was mostly a pitch."
     proof: "",
   },
+  {
+    title: "A weekly digest of activity",
+    body: "Once a week, Evi emails you a summary of what the class did, so you know when teams hit their interview goals.",
+  },
 ];
-
-const WEEKLY_DIGEST = {
-  title: "A weekly digest of activity",
-  body: "Once a week, Evi emails you a summary of what the class did, so you can keep up without logging in.",
-};
 
 /** Card 5 is optional. Delete it to drop it from the reel. */
 const audiences: AudienceCard[] = [
@@ -244,8 +238,27 @@ const steps = [
   },
 ];
 
-/** Track record. The section after "How it works". Empty a stat's value to hide it. */
-const TRACK_RECORD_HEADLINE = "Tested at the NYU Entrepreneurial Institute since May 2026.";
+/**
+ * Track record. The section after "How it works". Empty a stat's value to hide it. The
+ * headline reads "<before> NYU Entrepreneurial Institute <after>", with the name drawn by
+ * `NyuName` below.
+ */
+const TRACK_RECORD_HEADLINE = { before: "Tested at the", after: "since May 2026." };
+
+/**
+ * The Institute's name in that headline, in NYU's typeface (NYU Perstare) and NYU Violet
+ * (#57068C). These are the only words on the page set this way. The font's license does
+ * not allow serving it from a website, so each word is an image, rendered from the SVG of
+ * the same name in /design/evi/. Every image is 1.1em tall with its baseline 0.84em down.
+ */
+const NYU_NAME = {
+  text: "NYU Entrepreneurial Institute",
+  words: [
+    { src: "/evi/nyu-name-nyu.webp", width: 441, height: 220 },
+    { src: "/evi/nyu-name-entrepreneurial.webp", width: 1596, height: 220 },
+    { src: "/evi/nyu-name-institute.webp", width: 873, height: 220 },
+  ],
+};
 const TRACK_RECORD_BODY =
   "Evi runs inside the Institute's programs, with real teams interviewing real customers.";
 const stats = [
@@ -334,12 +347,6 @@ export const Route = createFileRoute("/evi")({
   component: EviPage,
 });
 
-/**
- * NYU's official violet, set for this page and everything inside it. The site-wide token
- * renders #571B94, a near match; this makes the Evi page exact.
- */
-const NYU_VIOLET = { "--violet": "#57068C" } as React.CSSProperties;
-
 const RULE = { borderColor: "var(--rule)" };
 const TINT = "#F5F4F8";
 
@@ -370,32 +377,25 @@ function Screenshot({ n }: { n: keyof typeof shots }) {
   const shot = shots[n];
   if (shot.src) {
     return (
-      <figure>
-        <picture className="block">
-          {shot.phone?.src ? (
-            <source
-              media="(max-width: 767px)"
-              srcSet={shot.phone.src}
-              width={shot.phone.width}
-              height={shot.phone.height}
-            />
-          ) : null}
-          <img
-            src={shot.src}
-            alt={shot.alt}
-            width={shot.width}
-            height={shot.height}
-            loading="lazy"
-            className="w-full h-auto rounded-sm border shadow-[0_12px_32px_-12px_rgba(20,20,40,0.25)]"
-            style={RULE}
+      <picture className="block">
+        {shot.phone?.src ? (
+          <source
+            media="(max-width: 767px)"
+            srcSet={shot.phone.src}
+            width={shot.phone.width}
+            height={shot.phone.height}
           />
-        </picture>
-        {shot.note ? (
-          <figcaption className="mt-3 font-mono text-[11px] text-muted-foreground">
-            {shot.note}
-          </figcaption>
         ) : null}
-      </figure>
+        <img
+          src={shot.src}
+          alt={shot.alt}
+          width={shot.width}
+          height={shot.height}
+          loading="lazy"
+          className="w-full h-auto rounded-sm border shadow-[0_12px_32px_-12px_rgba(20,20,40,0.25)]"
+          style={RULE}
+        />
+      </picture>
     );
   }
   return (
@@ -426,27 +426,28 @@ function Hero({ headline }: { headline: number }) {
   const [lead, accent] = headlines[headline] ?? headlines[0];
   return (
     <section className="border-b" style={RULE}>
-      <div className="mx-auto max-w-6xl px-6 pt-12 pb-16 lg:pt-20 lg:pb-24 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-14 items-center">
+      <div className="mx-auto max-w-6xl px-6 py-14 lg:py-24 grid lg:grid-cols-[1.12fr_1fr] gap-12 lg:gap-14 items-center">
         <div>
-          <p className="chip">For entrepreneurship educators and accelerators</p>
-          <h1 className="mt-5 font-display font-semibold text-[2.5rem] sm:text-[3.4rem] lg:text-[clamp(2.9rem,4.6vw,3.4rem)] leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">
+          <h1 className="font-display font-semibold text-[clamp(2rem,9.6vw,2.75rem)] sm:text-[3.75rem] lg:text-[clamp(3.25rem,5vw,4rem)] leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">
             {lead}{" "}
             <span className="block" style={{ color: "var(--violet)" }}>
               {accent}
             </span>
           </h1>
-          <p className="mt-7 text-base sm:text-lg leading-relaxed text-muted-foreground max-w-xl">
-            Evi is a web application that gives students feedback on customer interviews and tracks
-            performance for instructors.
+          <p className="mt-6 sm:mt-7 max-w-xl text-lg sm:text-[1.1875rem] leading-relaxed text-muted-foreground [text-wrap:pretty]">
+            {HERO_SUB[0]}
+            <span className="block mt-3 font-medium text-ink [text-wrap:balance]">
+              {HERO_SUB[1]}
+            </span>
           </p>
-          <div className="mt-8">
+          <div className="mt-8 sm:mt-9">
             <CtaButton />
           </div>
           <p className="mt-6 max-w-xl font-mono text-xs leading-relaxed text-muted-foreground [text-wrap:balance]">
             {TRUST_LINE}
           </p>
         </div>
-        <EviHeroLoop note={ILLUSTRATIVE} />
+        <EviHeroLoop />
       </div>
     </section>
   );
@@ -532,132 +533,98 @@ function Solution() {
   );
 }
 
-function FeatureCopy({
-  feature,
-  draft,
-  wide = false,
-}: {
-  feature: Feature;
-  draft: boolean;
-  wide?: boolean;
-}) {
-  const heading = (
-    <h3 className="font-display text-2xl sm:text-[1.9rem] leading-[1.12] [text-wrap:balance]">
-      {feature.title}
-    </h3>
-  );
-  const body = (
-    <div>
-      <p className="max-w-xl text-[1.0625rem] leading-[1.7] text-muted-foreground">
-        {feature.body}
-      </p>
-      {feature.proof ? (
-        <p
-          className="mt-5 max-w-xl pl-4 border-l-2 text-[0.95rem] leading-relaxed text-ink"
-          style={{ borderColor: "var(--violet)" }}
-        >
-          {feature.proof}
+/** A title and its copy, as two siblings so the parent decides how they are laid out. */
+function PointCopy({ point, draft }: { point: Point; draft: boolean }) {
+  return (
+    <>
+      <h3 className="font-display text-2xl sm:text-[1.9rem] leading-[1.12] [text-wrap:balance]">
+        {point.title}
+      </h3>
+      <div>
+        <p className="max-w-xl text-[1.0625rem] leading-[1.7] text-muted-foreground">
+          {point.body}
         </p>
-      ) : null}
-      {draft && feature.proof === "" ? (
-        <p className="mt-5">
-          <Open>Proof line, pending approval</Open>
-        </p>
-      ) : null}
-    </div>
-  );
-  // Wide: heading on the left, copy on the right, both sitting on the image below.
-  return wide ? (
-    <div className="grid lg:grid-cols-2 gap-4 lg:gap-16 items-end">
-      {heading}
-      {body}
-    </div>
-  ) : (
-    <div className="space-y-4">
-      {heading}
-      {body}
-    </div>
+        {point.proof ? (
+          <p
+            className="mt-5 max-w-xl pl-4 border-l-2 text-[0.95rem] leading-relaxed text-ink"
+            style={{ borderColor: "var(--violet)" }}
+          >
+            {point.proof}
+          </p>
+        ) : null}
+        {draft && point.proof === "" ? (
+          <p className="mt-5">
+            <Open>Proof line, pending approval</Open>
+          </p>
+        ) : null}
+      </div>
+    </>
   );
 }
 
-/** One of the two "what they see" sections: a heading, its feature blocks, then any extras. */
-function FeatureSection({
-  title,
-  features,
-  draft,
-  children,
-}: {
-  title: string;
-  features: Feature[];
-  draft: boolean;
-  children?: ReactNode;
-}) {
+const SECTION_HEADING =
+  "max-w-3xl font-display text-3xl sm:text-[2.5rem] leading-[1.1] tracking-tight [text-wrap:balance]";
+
+/** What students see: each part of the report beside its image, alternating sides. */
+function StudentView({ draft }: { draft: boolean }) {
   return (
     <section className="border-b" style={RULE}>
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
-        <h2 className="max-w-3xl font-display text-3xl sm:text-[2.5rem] leading-[1.1] tracking-tight [text-wrap:balance]">
-          {title}
-        </h2>
+        <h2 className={SECTION_HEADING}>What students see</h2>
         <div className="mt-12 lg:mt-16 space-y-16 lg:space-y-24">
-          {features.map((feature, i) =>
-            feature.wide ? (
-              <article key={feature.title}>
-                <FeatureCopy feature={feature} draft={draft} wide />
-                <div className="mt-8 lg:mt-12">
-                  <Screenshot n={feature.shot} />
-                </div>
-              </article>
-            ) : (
-              <article
-                key={feature.title}
-                className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center"
-              >
-                <div className={i % 2 === 0 ? "lg:order-2" : ""}>
-                  <FeatureCopy feature={feature} draft={draft} />
-                </div>
-                <Screenshot n={feature.shot} />
-              </article>
-            ),
-          )}
+          {studentFeatures.map((feature, i) => (
+            <article
+              key={feature.title}
+              className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center"
+            >
+              <div className={`space-y-4 ${i % 2 === 0 ? "lg:order-2" : ""}`}>
+                <PointCopy point={feature} draft={draft} />
+              </div>
+              <Screenshot n={feature.shot} />
+            </article>
+          ))}
         </div>
-        {children}
       </div>
     </section>
   );
 }
 
-function StudentView({ draft }: { draft: boolean }) {
-  return <FeatureSection title="What students see" features={studentFeatures} draft={draft} />;
-}
-
+/** What instructors see: two points side by side, then the class view at full width. */
 function InstructorView({ draft }: { draft: boolean }) {
   return (
-    <FeatureSection title="What instructors see" features={instructorFeatures} draft={draft}>
-      {/* The weekly digest: copy only, laid out like the block above it. */}
-      <div
-        className="mt-14 lg:mt-16 grid lg:grid-cols-2 gap-4 lg:gap-16 items-start border-t pt-10 lg:pt-12"
-        style={RULE}
-      >
-        <h3 className="font-display text-2xl sm:text-[1.9rem] leading-[1.12] [text-wrap:balance]">
-          {WEEKLY_DIGEST.title}
-        </h3>
-        <p className="max-w-xl text-[1.0625rem] leading-[1.7] text-muted-foreground">
-          {WEEKLY_DIGEST.body}
-        </p>
-      </div>
+    <section className="border-b" style={RULE}>
+      <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+        <h2 className={SECTION_HEADING}>What instructors see</h2>
+        {/* Each point shares its rows with the other (subgrid), so the two titles sit on
+            one line and the copy starts on the next, however either one wraps. */}
+        <div className="mt-10 lg:mt-12 grid md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-10">
+          {instructorPoints.map((point) => (
+            <article
+              key={point.title}
+              className="grid content-start gap-y-3 border-t pt-6 md:row-span-2 md:grid-rows-subgrid"
+              style={RULE}
+            >
+              <PointCopy point={point} draft={draft} />
+            </article>
+          ))}
+        </div>
+        <div className="mt-10 lg:mt-12">
+          <Screenshot n={5} />
+        </div>
 
-      <div
-        className="mt-16 lg:mt-24 flex flex-col md:flex-row md:items-center md:justify-between gap-6 border-2 p-6 sm:p-8"
-        style={{ borderColor: "var(--ink)" }}
-      >
-        <p className="font-display text-2xl sm:text-[1.75rem] leading-snug tracking-tight text-ink">
-          Teaching customer discovery this spring?
-        </p>
-        <div className="md:shrink-0">
-          <CtaButton />
+        <div
+          className="mt-16 lg:mt-20 flex flex-col md:flex-row md:items-center md:justify-between gap-6 border-2 p-6 sm:p-8"
+          style={{ borderColor: "var(--ink)" }}
+        >
+          <p className="font-display text-2xl sm:text-[1.75rem] leading-snug tracking-tight text-ink">
+            Teaching customer discovery this spring?
+          </p>
+          <div className="md:shrink-0">
+            <CtaButton />
+          </div>
         </div>
       </div>
-    </FeatureSection>
+    </section>
   );
 }
 
@@ -713,6 +680,34 @@ function HowItWorks() {
   );
 }
 
+/** The Institute's name as inline word images. Screen readers get the text instead. */
+function NyuName() {
+  // Image size against the heading's font size. The margin pulls the part of each image
+  // that hangs below the baseline out of the line's height, so line spacing stays even.
+  const scale = 0.96;
+  const style = { height: `${1.1 * scale}em`, marginBottom: `${-0.26 * scale}em` };
+  return (
+    <>
+      <span className="sr-only">{NYU_NAME.text}</span>
+      <span aria-hidden="true">
+        {NYU_NAME.words.map((word, i) => (
+          <Fragment key={word.src}>
+            {i > 0 ? " " : null}
+            <img
+              src={word.src}
+              alt=""
+              width={word.width}
+              height={word.height}
+              className="inline-block w-auto max-w-none align-baseline"
+              style={style}
+            />
+          </Fragment>
+        ))}
+      </span>
+    </>
+  );
+}
+
 function TrackRecord({ draft }: { draft: boolean }) {
   const filledQuotes = quotes.filter((item) => item.quote && item.name);
   const shownStats = stats.filter((item) => item.value);
@@ -724,10 +719,16 @@ function TrackRecord({ draft }: { draft: boolean }) {
   return (
     <section className="border-b" style={{ ...RULE, background: TINT }}>
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
-        <div className="grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16 items-center">
           <div>
-            <h2 className="font-display font-semibold text-[2rem] sm:text-[2.6rem] leading-[1.06] tracking-[-0.03em] [text-wrap:balance]">
-              {TRACK_RECORD_HEADLINE}
+            {/* Three lines, with the name on its own. The size steps down beside the
+                stats so the name still fits on one line. */}
+            <h2 className="font-display font-semibold text-[clamp(1.6rem,8.4vw,2rem)] sm:text-[clamp(2.2rem,6.2vw,2.6rem)] lg:text-[clamp(1.9rem,3.3vw,2.4rem)] leading-[1.1] tracking-[-0.03em]">
+              <span className="block">{TRACK_RECORD_HEADLINE.before}</span>{" "}
+              <span className="block">
+                <NyuName />
+              </span>{" "}
+              <span className="block">{TRACK_RECORD_HEADLINE.after}</span>
             </h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
               {TRACK_RECORD_BODY}
@@ -738,7 +739,7 @@ function TrackRecord({ draft }: { draft: boolean }) {
               {shownStats.map((stat, i) => (
                 <div
                   key={stat.label}
-                  className={`py-7 sm:py-9 ${i > 0 ? "border-l pl-4 sm:pl-10" : "pr-4 sm:pr-6"}`}
+                  className={`py-7 sm:py-9 ${i > 0 ? "border-l pl-4 sm:pl-8" : "pr-4 sm:pr-6"}`}
                   style={{ borderColor: "#d9d6e0" }}
                 >
                   <dd
@@ -853,7 +854,7 @@ function Footer({ draft }: { draft: boolean }) {
   // The left side only exists once there is a legal line or a contact address to show.
   const hasNotes = Boolean(FOOTER_LEGAL_LINE || CONTACT_EMAIL || draft);
   return (
-    <footer className="evi-brand">
+    <footer>
       <div
         className={`mx-auto max-w-6xl px-6 py-12 flex flex-col md:flex-row gap-6 md:items-center text-sm text-muted-foreground ${
           hasNotes ? "md:justify-between" : "md:justify-end"
@@ -906,7 +907,7 @@ function EviPage() {
   }, [searchStr]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground" style={NYU_VIOLET}>
+    <div className="min-h-screen bg-background text-foreground">
       <SiteNav cta={{ label: EVI_CTA, mobileLabel: "Demo", href: "#demo" }} />
       {draft ? (
         <div
@@ -916,7 +917,7 @@ function EviPage() {
           Draft view. Open items are marked in red and are not on the live page.
         </div>
       ) : null}
-      <main className="evi-brand">
+      <main>
         <Hero headline={headline} />
         <Problem />
         <Solution />

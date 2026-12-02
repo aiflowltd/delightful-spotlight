@@ -21,7 +21,7 @@ const HOLD: Record<Phase, number> = { transcript: 3000, notes: 3500, scores: 400
 
 const INK = "#15131D";
 const MUTED = "#56555C";
-const VIOLET = "#57068C"; // NYU Violet
+const VIOLET = "#5D3092";
 const FLAG = "#B00B46";
 
 /** Interviews submitted per team. Tagged teams are the ones that need a conversation. */
@@ -141,7 +141,7 @@ function Note({
   );
 }
 
-export function EviHeroLoop({ note }: { note?: string }) {
+export function EviHeroLoop() {
   const frame = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("scores");
   const [playing, setPlaying] = useState(true);
@@ -178,7 +178,7 @@ export function EviHeroLoop({ note }: { note?: string }) {
   const inClass = phase === "class";
 
   return (
-    <figure>
+    <div>
       <div
         ref={frame}
         className="relative overflow-hidden rounded-sm border bg-white shadow-[0_12px_32px_-12px_rgba(20,20,40,0.25)]"
@@ -368,13 +368,12 @@ export function EviHeroLoop({ note }: { note?: string }) {
           </g>
         </svg>
       </div>
-      <figcaption className="mt-3 flex items-center justify-between gap-4 font-mono text-[11px] text-muted-foreground">
-        <span>{note}</span>
-        {reduced ? null : (
+      {reduced ? null : (
+        <div className="mt-3 flex justify-end font-mono text-[11px] text-muted-foreground motion-reduce:hidden">
           <button
             type="button"
             onClick={() => setPlaying((current) => !current)}
-            className="inline-flex items-center gap-1.5 hover:text-foreground motion-reduce:hidden"
+            className="inline-flex items-center gap-1.5 hover:text-foreground"
           >
             {playing ? (
               <Pause className="h-3 w-3" aria-hidden="true" />
@@ -383,8 +382,8 @@ export function EviHeroLoop({ note }: { note?: string }) {
             )}
             {playing ? "Pause animation" : "Play animation"}
           </button>
-        )}
-      </figcaption>
-    </figure>
+        </div>
+      )}
+    </div>
   );
 }
