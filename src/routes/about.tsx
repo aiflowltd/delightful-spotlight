@@ -63,9 +63,9 @@ const people: Person[] = [
           Sprint and Summer Launchpad and presented it at the 2026 GCEC conference.
         </p>
         <p>
-          In practice the framework runs on scoring rubrics and AI skills that he wrote in May 2026
-          and refined over the summer. That fall he built Evi, a web app that delivers those same
-          rubrics and skills as a platform other programs can use to adopt the Discovery Ladder.
+          Early versions of the framework were formalized into Evi, a web app that other classrooms
+          and programs can adopt. Today Evi is an interview grader focused on delivering Level 1 of
+          the Discovery Ladder, and it will continue to develop up the ladder.
         </p>
         <p>
           Earlier in his career, Darren co-founded Acculis, a construction tech startup (Techstars
