@@ -1,17 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
 <title id="title">Evi: Evidence Score</title>
 <desc id="desc">A five-step Pain Scale runs from Not a Problem to Hair on Fire, with 3/5 Nice to Have selected. Below it, a quote about calling patients supports the finding, while a polite reaction to a proposed solution is flagged as a possible false positive.</desc>
-<!-- Source for public/evi/evidence-score.webp. It is rendered with Fraunces, Inter and IBM Plex Mono.
-     Do not serve this file directly: without those fonts the text reflows. -->
+<!-- Source for public/evi/evidence-score.webp. It is rendered with NYU Perstare. That font is not kept in this project:
+     its license does not allow sharing it. Do not serve this file directly. -->
 <rect width="1600" height="1100" fill="#FFFFFF"/>
 <style>
-.sans{font-family:'Inter',Arial,sans-serif}
-.serif{font-family:'Fraunces',Georgia,serif;font-variation-settings:'opsz' 72}
-.mono{font-family:'IBM Plex Mono','Liberation Mono',monospace}
+.sans,.serif,.mono,.type{font-family:'NYU Perstare',Arial,sans-serif}
 </style>
 <!-- Heading: no chrome, framing, or outer box -->
-<text x="100" y="165" class="mono" font-weight="600" font-size="62" letter-spacing="1.3" fill="#15131D">EVIDENCE SCORE</text>
-<text x="100" y="251" class="mono" font-weight="500" font-size="56" letter-spacing="1" fill="#56555C">PAIN SCALE</text>
+<text x="100" y="165" class="mono" font-size="62" letter-spacing="1.3" fill="#15131D" font-weight="500">EVIDENCE SCORE</text>
+<text x="100" y="251" class="mono" font-size="56" letter-spacing="1" fill="#56555C" font-weight="500">PAIN SCALE</text>
 <!-- Five left-to-right levels. Other levels quiet, middle level dominant. -->
 <rect x="100" y="291" width="250" height="320" rx="5" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
 <rect x="365" y="291" width="190" height="320" rx="5" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
@@ -25,32 +23,32 @@
 <rect x="880" y="291" width="380" height="7" fill="#F06A00" opacity=".26"/>
 <rect x="1275" y="291" width="225" height="7" fill="#D40C55" opacity=".26"/>
 <!-- nonfocal scores -->
-<text x="225" y="421" class="serif" font-size="102" text-anchor="middle" fill="#81808A">1/5</text>
-<text x="460" y="421" class="serif" font-size="102" text-anchor="middle" fill="#81808A">2/5</text>
-<text x="1070" y="421" class="serif" font-size="102" text-anchor="middle" fill="#81808A">4/5</text>
-<text x="1387" y="421" class="serif" font-size="102" text-anchor="middle" fill="#81808A">5/5</text>
+<text x="225" y="421" class="serif" font-size="102" text-anchor="middle" fill="#81808A" font-weight="400">1/5</text>
+<text x="460" y="421" class="serif" font-size="102" text-anchor="middle" fill="#81808A" font-weight="400">2/5</text>
+<text x="1070" y="421" class="serif" font-size="102" text-anchor="middle" fill="#81808A" font-weight="400">4/5</text>
+<text x="1387" y="421" class="serif" font-size="102" text-anchor="middle" fill="#81808A" font-weight="400">5/5</text>
 <!-- highlighted 3/5 -->
-<text x="717" y="438" class="serif" font-size="150" font-weight="700" text-anchor="middle" fill="#15131D">3/5</text>
+<text x="717" y="438" class="serif" font-size="150" text-anchor="middle" fill="#15131D" font-weight="800">3/5</text>
 <!-- all names are complete product Pain Scale names -->
-<text x="225" y="502" class="sans" font-size="56" font-weight="550" text-anchor="middle" fill="#76747E">Not a</text>
-<text x="225" y="564" class="sans" font-size="56" font-weight="550" text-anchor="middle" fill="#76747E">Problem</text>
-<text x="460" y="530" class="sans" font-size="56" font-weight="550" text-anchor="middle" fill="#76747E">Latent</text>
-<text x="717" y="510" class="sans" font-size="61" font-weight="700" text-anchor="middle" fill="#15131D">Nice to</text>
-<text x="717" y="579" class="sans" font-size="61" font-weight="700" text-anchor="middle" fill="#15131D">Have</text>
-<text x="1070" y="500" class="sans" font-size="56" font-weight="550" text-anchor="middle" fill="#76747E">Incremental</text>
-<text x="1070" y="566" class="sans" font-size="56" font-weight="550" text-anchor="middle" fill="#76747E">Improvement</text>
-<text x="1387" y="501" class="sans" font-size="56" font-weight="550" text-anchor="middle" fill="#76747E">Hair on</text>
-<text x="1387" y="564" class="sans" font-size="56" font-weight="550" text-anchor="middle" fill="#76747E">Fire</text>
+<text x="225" y="502" class="sans" font-size="50" text-anchor="middle" fill="#76747E" font-weight="500">Not a</text>
+<text x="225" y="564" class="sans" font-size="50" text-anchor="middle" fill="#76747E" font-weight="500">Problem</text>
+<text x="460" y="530" class="sans" font-size="50" text-anchor="middle" fill="#76747E" font-weight="500">Latent</text>
+<text x="717" y="510" class="sans" font-size="61" text-anchor="middle" fill="#15131D" font-weight="700">Nice to</text>
+<text x="717" y="579" class="sans" font-size="61" text-anchor="middle" fill="#15131D" font-weight="700">Have</text>
+<text x="1070" y="500" class="sans" font-size="50" text-anchor="middle" fill="#76747E" font-weight="500">Incremental</text>
+<text x="1070" y="566" class="sans" font-size="50" text-anchor="middle" fill="#76747E" font-weight="500">Improvement</text>
+<text x="1387" y="501" class="sans" font-size="50" text-anchor="middle" fill="#76747E" font-weight="500">Hair on</text>
+<text x="1387" y="564" class="sans" font-size="50" text-anchor="middle" fill="#76747E" font-weight="500">Fire</text>
 <!-- Two visually differentiated customer quotes -->
 <rect x="100" y="681" width="680" height="318" rx="5" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
 <rect x="100" y="681" width="8" height="318" fill="#57068C"/>
-<text x="145" y="758" class="mono" font-size="56" font-weight="600" letter-spacing=".6" fill="#57068C">SUPPORTING</text>
-<text x="145" y="817" class="mono" font-size="56" font-weight="600" letter-spacing=".6" fill="#57068C">EVIDENCE</text>
-<text x="144" y="898" class="serif" font-size="66" fill="#15131D">“We call patients</text>
-<text x="144" y="968" class="serif" font-size="66" fill="#15131D">ourselves.”</text>
+<text x="145" y="758" class="mono" font-size="56" letter-spacing=".6" fill="#57068C" font-weight="500">SUPPORTING</text>
+<text x="145" y="817" class="mono" font-size="56" letter-spacing=".6" fill="#57068C" font-weight="500">EVIDENCE</text>
+<text x="144" y="898" class="serif" font-size="66" fill="#15131D" font-weight="400">“We call patients</text>
+<text x="144" y="968" class="serif" font-size="66" fill="#15131D" font-weight="400">ourselves.”</text>
 <rect x="820" y="681" width="680" height="318" rx="5" fill="#FFFFFF" stroke="#D40C55" stroke-width="3" stroke-dasharray="16 12"/>
-<text x="864" y="758" class="mono" font-size="56" font-weight="600" letter-spacing=".6" fill="#D40C55">POSSIBLE FALSE</text>
-<text x="864" y="817" class="mono" font-size="56" font-weight="600" letter-spacing=".6" fill="#D40C55">POSITIVE</text>
-<text x="864" y="898" class="serif" font-size="66" fill="#15131D">“That would be</text>
-<text x="864" y="968" class="serif" font-size="66" fill="#15131D">nice.”</text>
+<text x="864" y="758" class="mono" font-size="56" letter-spacing=".6" fill="#D40C55" font-weight="500">POSSIBLE FALSE</text>
+<text x="864" y="817" class="mono" font-size="56" letter-spacing=".6" fill="#D40C55" font-weight="500">POSITIVE</text>
+<text x="864" y="898" class="serif" font-size="66" fill="#15131D" font-weight="400">“That would be</text>
+<text x="864" y="968" class="serif" font-size="66" fill="#15131D" font-weight="400">nice.”</text>
 </svg>

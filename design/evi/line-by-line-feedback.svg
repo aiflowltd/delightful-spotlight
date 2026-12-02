@@ -1,42 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
   <title id="title">Evi: line-by-line interview feedback</title>
   <desc id="desc">Three lines from an illustrative clinic manager interview. The student's leading question is highlighted, quoted in a feedback note, and paired with two better questions for next time.</desc>
-  <!-- Source for public/evi/line-by-line-feedback.webp. It is rendered with Fraunces, Inter and IBM Plex Mono.
-     Do not serve this file directly: without those fonts the text reflows. -->
+  <!-- Source for public/evi/line-by-line-feedback.webp. It is rendered with NYU Perstare. That font is not kept in this project:
+     its license does not allow sharing it. Do not serve this file directly. -->
   <rect width="1600" height="1100" fill="#FFFFFF"/>
+<style>
+.sans,.serif,.mono,.type{font-family:'NYU Perstare',Arial,sans-serif}
+</style>
 
   <!-- Main transcript area: highlight is the focal point -->
   <g transform="translate(0,-27)">
-  <text x="100" y="188" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', monospace" font-weight="600" font-size="56" fill="#56555C">Student</text>
+  <text x="100" y="188" class="type" font-size="56" fill="#56555C" font-weight="500">Student</text>
   <rect x="100" y="221" width="776" height="178" rx="4" fill="#F0E9F8"/>
-  <text x="126" y="295" font-family="'Fraunces', Georgia, serif" font-size="59" fill="#15131D">“Would this save your staff</text>
-  <text x="126" y="367" font-family="'Fraunces', Georgia, serif" font-size="59" fill="#15131D">time each week?”</text>
+  <text x="126" y="295" class="type" font-size="54" fill="#15131D" font-weight="400">“Would this save your staff</text>
+  <text x="126" y="367" class="type" font-size="54" fill="#15131D" font-weight="400">time each week?”</text>
   <path d="M 164 399 L 164 448 L 213 448" stroke="#57068C" stroke-width="4" fill="none"/>
-  <text x="236" y="463" font-family="'Inter', Arial, sans-serif" font-size="56" font-weight="650" fill="#57068C">“Would this save…”</text>
-  <text x="236" y="535" font-family="'Inter', Arial, sans-serif" font-size="56" fill="#56555C">Leading question</text>
+  <text x="236" y="463" class="type" font-size="56" fill="#57068C" font-weight="700">“Would this save…”</text>
+  <text x="236" y="535" class="type" font-size="56" fill="#56555C" font-weight="400">Leading question</text>
 
   <line x1="100" y1="580" x2="876" y2="580" stroke="#E0DFE3" stroke-width="2"/>
-  <text x="100" y="658" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', monospace" font-weight="600" font-size="56" fill="#56555C">Customer</text>
-  <text x="100" y="738" font-family="'Fraunces', Georgia, serif" font-size="62" fill="#15131D">“It could, yes.”</text>
+  <text x="100" y="658" class="type" font-size="56" fill="#56555C" font-weight="500">Customer</text>
+  <text x="100" y="738" class="type" font-size="54" fill="#15131D" font-weight="400">“It could, yes.”</text>
 
   <line x1="100" y1="787" x2="876" y2="787" stroke="#E0DFE3" stroke-width="2"/>
-  <text x="100" y="860" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', monospace" font-weight="600" font-size="56" fill="#56555C">Student</text>
-  <text x="100" y="939" font-family="'Fraunces', Georgia, serif" font-size="60" fill="#15131D">“So this is something</text>
-  <text x="100" y="1009" font-family="'Fraunces', Georgia, serif" font-size="60" fill="#15131D">you’d want?”</text>
+  <text x="100" y="860" class="type" font-size="56" fill="#56555C" font-weight="500">Student</text>
+  <text x="100" y="939" class="type" font-size="54" fill="#15131D" font-weight="400">“So this is something</text>
+  <text x="100" y="1009" class="type" font-size="54" fill="#15131D" font-weight="400">you’d want?”</text>
 
   </g>
 
   <!-- A quiet, editorial question card. Widened so the heading and questions sit inside it. -->
   <rect x="920" y="135" width="580" height="830" rx="4" fill="#F5F4F8" stroke="#E0DFE3" stroke-width="2"/>
   <rect x="920" y="135" width="8" height="830" fill="#57068C"/>
-  <text x="966" y="222" font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="57" fill="#15131D">Questions you</text>
-  <text x="966" y="287" font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="57" fill="#15131D">could have asked</text>
+  <text x="966" y="222" class="type" font-size="50" fill="#15131D" font-weight="700">Questions you</text>
+  <text x="966" y="287" class="type" font-size="50" fill="#15131D" font-weight="700">could have asked</text>
   <line x1="966" y1="330" x2="1452" y2="330" stroke="#E0DFE3" stroke-width="2"/>
-  <text x="966" y="422" font-family="'Fraunces', Georgia, serif" font-size="60" fill="#15131D">“How do you</text>
-  <text x="966" y="494" font-family="'Fraunces', Georgia, serif" font-size="60" fill="#15131D">handle reminders</text>
-  <text x="966" y="566" font-family="'Fraunces', Georgia, serif" font-size="60" fill="#15131D">today?”</text>
+  <text x="966" y="422" class="type" font-size="54" fill="#15131D" font-weight="400">“How do you</text>
+  <text x="966" y="494" class="type" font-size="54" fill="#15131D" font-weight="400">handle reminders</text>
+  <text x="966" y="566" class="type" font-size="54" fill="#15131D" font-weight="400">today?”</text>
   <line x1="966" y1="630" x2="1452" y2="630" stroke="#E0DFE3" stroke-width="2"/>
-  <text x="966" y="719" font-family="'Fraunces', Georgia, serif" font-size="60" fill="#15131D">“When was the</text>
-  <text x="966" y="791" font-family="'Fraunces', Georgia, serif" font-size="60" fill="#15131D">last reminder</text>
-  <text x="966" y="863" font-family="'Fraunces', Georgia, serif" font-size="60" fill="#15131D">missed?”</text>
+  <text x="966" y="719" class="type" font-size="54" fill="#15131D" font-weight="400">“When was the</text>
+  <text x="966" y="791" class="type" font-size="54" fill="#15131D" font-weight="400">last reminder</text>
+  <text x="966" y="863" class="type" font-size="54" fill="#15131D" font-weight="400">missed?”</text>
 </svg>

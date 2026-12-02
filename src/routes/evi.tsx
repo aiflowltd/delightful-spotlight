@@ -42,8 +42,9 @@ const TRUST_LINE = "Opening to a select group of courses and programs for Spring
 /**
  * Images. Put each one in /public/evi/ and set `src` (plus `alt`, and `width`/`height`
  * in pixels). A slot with no `src` shows a labeled frame. The images are rendered from
- * the SVGs in /design/evi/ with the site's fonts. The hero is not an image: it is the
- * animated loop in src/components/EviHeroLoop.tsx. Slot 1 sits in the solution section.
+ * the SVGs in /design/evi/ in NYU Perstare, which is not kept in this project (see the
+ * note in styles.css). The hero is not an image: it is the animated loop in
+ * src/components/EviHeroLoop.tsx. Slot 1 sits in the solution section.
  */
 interface Shot {
   src: string;
@@ -428,7 +429,7 @@ function Hero({ headline }: { headline: number }) {
       <div className="mx-auto max-w-6xl px-6 pt-12 pb-16 lg:pt-20 lg:pb-24 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-14 items-center">
         <div>
           <p className="chip">For entrepreneurship educators and accelerators</p>
-          <h1 className="mt-5 font-display font-semibold text-[2.5rem] sm:text-[3.4rem] lg:text-[3.75rem] leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">
+          <h1 className="mt-5 font-display font-semibold text-[2.5rem] sm:text-[3.4rem] lg:text-[clamp(2.9rem,4.6vw,3.4rem)] leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">
             {lead}{" "}
             <span className="block" style={{ color: "var(--violet)" }}>
               {accent}
@@ -741,7 +742,7 @@ function TrackRecord({ draft }: { draft: boolean }) {
                   style={{ borderColor: "#d9d6e0" }}
                 >
                   <dd
-                    className="font-display font-semibold text-[clamp(2rem,10.5vw,3rem)] sm:text-[4.5rem] leading-none tracking-[-0.03em]"
+                    className="font-display font-semibold text-[clamp(2rem,10.5vw,3rem)] sm:text-[4rem] lg:text-[clamp(3rem,5.2vw,4rem)] leading-none tracking-[-0.03em]"
                     style={{ color: "var(--violet)", fontVariationSettings: '"opsz" 72' }}
                   >
                     {stat.value}
@@ -852,7 +853,7 @@ function Footer({ draft }: { draft: boolean }) {
   // The left side only exists once there is a legal line or a contact address to show.
   const hasNotes = Boolean(FOOTER_LEGAL_LINE || CONTACT_EMAIL || draft);
   return (
-    <footer>
+    <footer className="evi-brand">
       <div
         className={`mx-auto max-w-6xl px-6 py-12 flex flex-col md:flex-row gap-6 md:items-center text-sm text-muted-foreground ${
           hasNotes ? "md:justify-between" : "md:justify-end"
@@ -915,7 +916,7 @@ function EviPage() {
           Draft view. Open items are marked in red and are not on the live page.
         </div>
       ) : null}
-      <main>
+      <main className="evi-brand">
         <Hero headline={headline} />
         <Problem />
         <Solution />
