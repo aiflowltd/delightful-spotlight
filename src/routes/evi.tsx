@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -128,22 +128,25 @@ const solutionAnswers = [
   {
     word: "auditable",
     title: "Tracked customer discovery interviews",
-    body: "Each interview is uploaded as a transcript and counted automatically. You see how many every team has done and how recently. Summaries and email exchanges are not counted.",
+    body: "Every interview is uploaded as a transcript and counted for you. You see how many each team has done, and how recently.",
   },
   {
     word: "actionable",
     title: "Training on discovery best practices",
-    body: "Students get line-by-line feedback on their own words and an Interview Score for how they ran the conversation. Each report ends with questions to ask next time.",
+    body: "Students get feedback on every interview, and a score for how they ran it.",
   },
   {
     word: "graded in detail",
     title: "Clear score on customer need",
-    body: "An Evidence Score places what the customer said on a five-level Pain Scale and shows the quotes behind it. Polite answers that only sound like validation are flagged.",
+    body: "What the customer said is placed on a five-level Pain Scale, from Not a Problem to Hair on Fire, with the quotes behind it.",
   },
 ];
 
 interface Feature {
+  /** Who sees this. Shown as a small label above the title. */
+  seenBy: "Student report" | "Instructor view";
   title: string;
+  /** Detail the solution section above does not already give. */
   body: string;
   shot: 2 | 3 | 4 | 5;
   /** Stack the copy above the image and give the image the full width. */
@@ -154,29 +157,33 @@ interface Feature {
 
 const features: Feature[] = [
   {
+    seenBy: "Student report",
     title: "Line-by-line feedback on every interview",
-    body: "Evi marks the moments that mattered in each transcript, such as a leading question or a pitch that slipped in. Every note quotes the student's own words, and each report ends with questions they could have asked.",
+    body: "Evi marks the moments that mattered, such as a leading question or a pitch that slipped in, and quotes the student's own words. The report ends with questions they could have asked.",
     shot: 2,
     // Awaiting approval: "In one fall 2026 class, 16 of 25 student reflections singled
     // out the line-level feedback and suggested questions."
     proof: "",
   },
   {
+    seenBy: "Student report",
     title: "An Interview Score for how the interview was run",
-    body: "A score from 1 to 5 for habits you already teach, such as open questions over leading ones, discovery over pitching, and past behavior over hypotheticals. Students see where they lost points and what to try next time.",
+    body: "From 1 to 5, across habits you already teach: open questions over leading ones, discovery over pitching, past behavior over hypotheticals. Students see where they lost points and what to try next time.",
     shot: 3,
   },
   {
+    seenBy: "Student report",
     title: "An Evidence Score that catches happy ears",
-    body: "Students hear what they hope to hear. Evi scores what the customer said on a five-level Pain Scale, from Not a Problem to Hair on Fire, shows the quotes behind the score, and flags polite answers that only sound like validation. It also checks whether the person interviewed fits the customer the team says it is targeting.",
+    body: "Students hear what they hope to hear. Evi flags polite answers that only sound like validation, and checks whether the person interviewed fits the customer the team is targeting.",
     shot: 4,
     // Awaiting approval: "Founders who had reported more than 100 interviews saw on
     // first use that they had been pitching."
     proof: "",
   },
   {
+    seenBy: "Instructor view",
     title: "Automatic counts for your class",
-    body: "Self-reported tallies are gone. The dashboard shows how many real interviews each team has submitted, how recently, and how the class is scoring. You know who needs a conversation without opening a transcript.",
+    body: "Self-reported tallies are gone. See how the class is scoring, and who needs a conversation, without opening a transcript.",
     shot: 5,
     wide: true,
     // Awaiting approval: "In one class pilot, the completion check caught two
@@ -216,30 +223,32 @@ const steps = [
   },
   {
     title: "Evi returns the report.",
-    body: "Line-by-line feedback, an Interview Score, and an Evidence Score arrive right after upload.",
+    body: "Feedback and both scores arrive right after upload.",
   },
   {
     title: "You check the dashboard.",
-    body: "Counts and scores for the whole class update as students submit.",
+    body: "The class view updates as students submit.",
   },
 ];
 
+/** Track record. The section after "How it works". Empty a stat's value to hide it. */
+const TRACK_RECORD_HEADLINE = "Tested at the NYU Entrepreneurial Institute since May 2026.";
+const TRACK_RECORD_BODY =
+  "Evi runs inside the Institute's programs, with real teams interviewing real customers.";
+const stats = [
+  { value: "100+", label: "teams to date" },
+  { value: "1,000+", label: "interviews graded to date" },
+];
+
 /**
- * Proof. Paste each supplied quote with the person's name, title, and institution.
- * A card shows once it has a quote and a name; the whole section stays hidden until
- * at least one quote or stat is filled in. Never write stand-ins.
+ * Optional quotes under the track record. Paste each supplied quote with the person's
+ * name, title, and institution. A card shows once it has a quote and a name. Never
+ * write stand-ins.
  */
 const quotes = [
   { quote: "", name: "", title: "", institution: "" },
   { quote: "", name: "", title: "", institution: "" },
   { quote: "", name: "", title: "", institution: "" }, // optional third
-];
-
-/** Optional stat strip above the quotes. Current counts from the Evi admin view. */
-const stats = [
-  { value: "", label: "interviews scored" },
-  { value: "", label: "teams" },
-  { value: "", label: "courses and programs" },
 ];
 
 /** An entry with an empty answer is left off the page. */
@@ -317,28 +326,12 @@ const TINT = "#F5F4F8";
 
 const btnPrimary =
   "inline-flex items-center justify-center px-5 py-3 text-white text-base font-medium transition-opacity hover:opacity-90";
-const btnSecondary =
-  "inline-flex items-center justify-center px-5 py-2.5 border-2 text-base font-medium text-ink transition-colors hover:bg-[var(--violet-tint)]";
-
-/**
- * The page's two calls to action. Both jump to the demo form at the bottom; "Apply"
- * also ticks the form's cohort box.
- */
-function CtaButtons({ onApply }: { onApply: () => void }) {
+/** The page's one call to action. It jumps to the demo form at the bottom. */
+function CtaButton() {
   return (
-    <>
-      <a href="#demo" className={btnPrimary} style={{ background: "var(--violet)" }}>
-        {EVI_CTA.demo}
-      </a>
-      <a
-        href="#demo"
-        onClick={onApply}
-        className={btnSecondary}
-        style={{ borderColor: "var(--ink)" }}
-      >
-        {EVI_CTA.apply}
-      </a>
-    </>
+    <a href="#demo" className={btnPrimary} style={{ background: "var(--violet)" }}>
+      {EVI_CTA}
+    </a>
   );
 }
 
@@ -410,7 +403,7 @@ function Screenshot({ n }: { n: keyof typeof shots }) {
   );
 }
 
-function Hero({ headline, onApply }: { headline: number; onApply: () => void }) {
+function Hero({ headline }: { headline: number }) {
   const [lead, accent] = headlines[headline] ?? headlines[0];
   return (
     <section className="border-b" style={RULE}>
@@ -427,10 +420,10 @@ function Hero({ headline, onApply }: { headline: number; onApply: () => void }) 
             Evi gives students line-by-line feedback and two scores on every customer discovery
             interview. You get a live count of who is doing the work.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <CtaButtons onApply={onApply} />
+          <div className="mt-8">
+            <CtaButton />
           </div>
-          <p className="mt-8 max-w-xl font-mono text-xs leading-relaxed text-muted-foreground [text-wrap:balance]">
+          <p className="mt-6 max-w-xl font-mono text-xs leading-relaxed text-muted-foreground [text-wrap:balance]">
             {TRUST_LINE}
           </p>
         </div>
@@ -475,44 +468,43 @@ function Problem() {
   );
 }
 
-/** A lighter violet for the dark solution band, where the brand violet is too dim to read. */
-const VIOLET_ON_INK = "#CDB8F4";
+/** The solution band: a lavender that reads as its own section next to the gray tint. */
+const LAVENDER = "#E9DFFA";
+const LAVENDER_RULE = "rgb(93 48 146 / 0.22)";
 
 function Solution() {
   const [first, second, third] = solutionAnswers;
-  const mark = { color: VIOLET_ON_INK };
+  const mark = { color: "var(--violet)" };
   return (
-    <section style={{ background: "var(--ink)" }}>
-      <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24 text-white">
-        <h2
-          className="max-w-4xl font-display font-medium text-[2rem] sm:text-[2.75rem] leading-[1.08] tracking-[-0.025em] [text-wrap:balance]"
-          style={{ color: "white" }}
-        >
+    <section className="border-b" style={{ background: LAVENDER, borderColor: LAVENDER_RULE }}>
+      <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+        <h2 className="max-w-4xl font-display font-medium text-[2rem] sm:text-[2.75rem] leading-[1.08] tracking-[-0.025em] [text-wrap:balance]">
           {SOLUTION_LEAD} <span style={mark}>{first.word}</span>,{" "}
           <span style={mark}>{second.word}</span>, and <span style={mark}>{third.word}</span>.
         </h2>
-        <ol className="mt-12 lg:mt-16 grid md:grid-cols-3 border-t border-white/20">
+        <ol
+          className="mt-12 lg:mt-16 grid md:grid-cols-3 border-t"
+          style={{ borderColor: LAVENDER_RULE }}
+        >
           {solutionAnswers.map((answer, i) => (
             <li
               key={answer.title}
-              className={`py-8 md:py-9 md:px-8 md:first:pl-0 md:last:pr-0 border-white/20 ${
+              className={`py-8 md:py-9 md:px-8 md:first:pl-0 md:last:pr-0 ${
                 i < solutionAnswers.length - 1 ? "border-b md:border-b-0 md:border-r" : ""
               }`}
+              style={{ borderColor: LAVENDER_RULE }}
             >
               {/* The question this answers, numbered as in the section above. */}
-              <p className="flex items-baseline gap-3 text-sm leading-snug text-white/65 md:min-h-[3.25rem]">
+              <p className="flex items-baseline gap-3 text-sm leading-snug text-muted-foreground md:min-h-[3.25rem]">
                 <span className="font-display text-2xl" style={mark} aria-hidden="true">
                   {i + 1}
                 </span>
                 {problemQuestions[i]}
               </p>
-              <h3
-                className="mt-5 font-display text-[1.6rem] leading-[1.15] [text-wrap:balance]"
-                style={{ color: "white" }}
-              >
+              <h3 className="mt-5 font-display text-[1.6rem] leading-[1.15] [text-wrap:balance]">
                 {answer.title}
               </h3>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-white/75">{answer.body}</p>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-ink/80">{answer.body}</p>
             </li>
           ))}
         </ol>
@@ -523,21 +515,17 @@ function Solution() {
 
 function FeatureCopy({
   feature,
-  index,
   draft,
   wide = false,
 }: {
   feature: Feature;
-  index: number;
   draft: boolean;
   wide?: boolean;
 }) {
   const heading = (
     <div>
-      <div className="font-display text-4xl" style={{ color: "var(--violet)" }}>
-        {String(index + 1).padStart(2, "0")}
-      </div>
-      <h3 className="mt-4 font-display text-2xl sm:text-[1.9rem] leading-[1.12] [text-wrap:balance]">
+      <p className="chip">{feature.seenBy}</p>
+      <h3 className="mt-3 font-display text-2xl sm:text-[1.9rem] leading-[1.12] [text-wrap:balance]">
         {feature.title}
       </h3>
     </div>
@@ -576,18 +564,18 @@ function FeatureCopy({
   );
 }
 
-function Features({ draft, onApply }: { draft: boolean; onApply: () => void }) {
+function Features({ draft }: { draft: boolean }) {
   return (
     <section className="border-b" style={RULE}>
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
         <h2 className="max-w-3xl font-display text-3xl sm:text-[2.5rem] leading-[1.1] tracking-tight [text-wrap:balance]">
-          Feedback on every interview. A clear view of the whole class.
+          What students and instructors see.
         </h2>
         <div className="mt-14 lg:mt-20 space-y-16 lg:space-y-24">
           {features.map((feature, i) =>
             feature.wide ? (
               <article key={feature.title}>
-                <FeatureCopy feature={feature} index={i} draft={draft} wide />
+                <FeatureCopy feature={feature} draft={draft} wide />
                 <div className="mt-8 lg:mt-12">
                   <Screenshot n={feature.shot} />
                 </div>
@@ -598,7 +586,7 @@ function Features({ draft, onApply }: { draft: boolean; onApply: () => void }) {
                 className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center"
               >
                 <div className={i % 2 === 0 ? "lg:order-2" : ""}>
-                  <FeatureCopy feature={feature} index={i} draft={draft} />
+                  <FeatureCopy feature={feature} draft={draft} />
                 </div>
                 <Screenshot n={feature.shot} />
               </article>
@@ -613,8 +601,8 @@ function Features({ draft, onApply }: { draft: boolean; onApply: () => void }) {
           <p className="font-display text-2xl sm:text-[1.75rem] leading-snug tracking-tight text-ink">
             Teaching customer discovery this spring?
           </p>
-          <div className="flex flex-wrap items-center gap-3 md:shrink-0">
-            <CtaButtons onApply={onApply} />
+          <div className="md:shrink-0">
+            <CtaButton />
           </div>
         </div>
       </div>
@@ -674,40 +662,49 @@ function HowItWorks() {
   );
 }
 
-function Proof({ draft }: { draft: boolean }) {
+function TrackRecord({ draft }: { draft: boolean }) {
   const filledQuotes = quotes.filter((item) => item.quote && item.name);
-  const filledStats = stats.filter((item) => item.value);
-  if (!draft && filledQuotes.length === 0 && filledStats.length === 0) return null;
+  const shownStats = stats.filter((item) => item.value);
+  if (!draft && filledQuotes.length === 0 && shownStats.length === 0) return null;
 
   const shownQuotes = draft ? quotes : filledQuotes;
-  const shownStats = draft ? stats : filledStats;
   const columns = ["", "", "md:grid-cols-2", "md:grid-cols-3"][Math.min(shownQuotes.length, 3)];
 
   return (
-    <section className="border-b" style={{ ...RULE, background: "var(--violet-tint)" }}>
+    <section className="border-b" style={{ ...RULE, background: TINT }}>
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
-        <h2 className="font-display text-3xl sm:text-[2.5rem] leading-[1.1] tracking-tight">
-          From the first classrooms
-        </h2>
-
-        {shownStats.length > 0 ? (
-          <dl
-            className="mt-10 grid sm:grid-cols-3 gap-px border"
-            style={{ ...RULE, background: "var(--rule)" }}
-          >
-            {shownStats.map((stat) => (
-              <div key={stat.label} className="bg-background px-6 py-5">
-                <dd className="font-display text-4xl" style={{ color: "var(--violet)" }}>
-                  {stat.value || <Open>Stat</Open>}
-                </dd>
-                <dt className="mt-1 text-sm text-muted-foreground">{stat.label}</dt>
-              </div>
-            ))}
-          </dl>
-        ) : null}
+        <div className="grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-16 items-center">
+          <div>
+            <h2 className="font-display font-semibold text-[2rem] sm:text-[2.6rem] leading-[1.06] tracking-[-0.03em] [text-wrap:balance]">
+              {TRACK_RECORD_HEADLINE}
+            </h2>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
+              {TRACK_RECORD_BODY}
+            </p>
+          </div>
+          {shownStats.length > 0 ? (
+            <dl className="grid grid-cols-2 border-t border-b" style={{ borderColor: "#d9d6e0" }}>
+              {shownStats.map((stat, i) => (
+                <div
+                  key={stat.label}
+                  className={`py-7 sm:py-9 ${i > 0 ? "border-l pl-4 sm:pl-10" : "pr-4 sm:pr-6"}`}
+                  style={{ borderColor: "#d9d6e0" }}
+                >
+                  <dd
+                    className="font-display font-semibold text-[clamp(2rem,10.5vw,3rem)] sm:text-[4.5rem] leading-none tracking-[-0.03em]"
+                    style={{ color: "var(--violet)", fontVariationSettings: '"opsz" 72' }}
+                  >
+                    {stat.value}
+                  </dd>
+                  <dt className="mt-3 text-[0.95rem] text-muted-foreground">{stat.label}</dt>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+        </div>
 
         {shownQuotes.length > 0 ? (
-          <div className={`mt-8 grid gap-5 ${columns}`}>
+          <div className={`mt-14 grid gap-5 ${columns}`}>
             {shownQuotes.map((item, i) => (
               <figure
                 key={i}
@@ -765,15 +762,7 @@ function Faq({ draft }: { draft: boolean }) {
   );
 }
 
-function ClosingCta({
-  applying,
-  onApplyingChange,
-  utm,
-}: {
-  applying: boolean;
-  onApplyingChange: (applying: boolean) => void;
-  utm: Record<string, string>;
-}) {
+function ClosingCta({ utm }: { utm: Record<string, string> }) {
   return (
     <section id="demo" style={{ background: "var(--violet)" }}>
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24 text-white grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-start">
@@ -786,8 +775,8 @@ function ClosingCta({
           </h2>
           <p className="mt-5 max-w-xl text-lg opacity-85">
             Book a demo and we will walk you through Evi with your course in mind. We are opening to
-            a select group of courses and programs for Spring 2027, and you can apply in the same
-            form.
+            a select group of courses and programs for Spring 2027. Tick the box in the form to
+            apply for the beta.
           </p>
           {NEWSLETTER_URL ? (
             <p className="mt-8 text-[15px] text-white/85">
@@ -803,7 +792,7 @@ function ClosingCta({
             </p>
           ) : null}
         </div>
-        <EviDemoForm applying={applying} onApplyingChange={onApplyingChange} utm={utm} />
+        <EviDemoForm utm={utm} />
       </div>
     </section>
   );
@@ -865,14 +854,9 @@ function EviPage() {
     return { utm, draft: params.has("draft"), headline: Number(params.get("h") ?? 1) - 1 };
   }, [searchStr]);
 
-  // Whether the form's "apply for the Spring 2027 cohort" box is ticked. It lives here so
-  // the "Apply" buttons higher up the page can tick it on the way down.
-  const [applying, setApplying] = useState(false);
-  const apply = () => setApplying(true);
-
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SiteNav cta={{ label: EVI_CTA.demo, mobileLabel: "Demo", href: "#demo" }} />
+      <SiteNav cta={{ label: EVI_CTA, mobileLabel: "Demo", href: "#demo" }} />
       {draft ? (
         <div
           className="border-b px-6 py-2 text-center font-mono text-xs"
@@ -882,15 +866,15 @@ function EviPage() {
         </div>
       ) : null}
       <main>
-        <Hero headline={headline} onApply={apply} />
+        <Hero headline={headline} />
         <Problem />
         <Solution />
-        <Features draft={draft} onApply={apply} />
+        <Features draft={draft} />
         <Audiences />
         <HowItWorks />
-        <Proof draft={draft} />
+        <TrackRecord draft={draft} />
         <Faq draft={draft} />
-        <ClosingCta applying={applying} onApplyingChange={setApplying} utm={utm} />
+        <ClosingCta utm={utm} />
       </main>
       <Footer draft={draft} />
     </div>

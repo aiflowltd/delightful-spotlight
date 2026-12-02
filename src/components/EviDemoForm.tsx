@@ -31,19 +31,11 @@ function Field({
 }
 
 /**
- * The demo request form at the bottom of the Evi page. One checkbox lets the visitor
- * apply for the Spring 2027 cohort at the same time; the page controls it so the
- * "Apply" buttons higher up can tick it.
+ * The demo request form at the bottom of the Evi page. Ticking "Apply for the Spring
+ * 2027 beta" reveals the two questions that only matter for an application.
  */
-export function EviDemoForm({
-  applying,
-  onApplyingChange,
-  utm,
-}: {
-  applying: boolean;
-  onApplyingChange: (applying: boolean) => void;
-  utm: Record<string, string>;
-}) {
+export function EviDemoForm({ utm }: { utm: Record<string, string> }) {
+  const [applying, setApplying] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const [emailError, setEmailError] = useState("");
@@ -67,9 +59,10 @@ export function EviDemoForm({
           institution: text("institution"),
           role: text("role"),
           program: text("program"),
-          size: text("size"),
-          moduleStart: text("moduleStart"),
-          applyForCohort: applying,
+          applyForBeta: applying,
+          // Only asked, and only sent, with an application.
+          size: applying ? text("size") : "",
+          moduleStart: applying ? text("moduleStart") : "",
           newsletter: form.get("newsletter") === "on",
           utm,
           website: text("website"),
@@ -90,7 +83,7 @@ export function EviDemoForm({
         <h3 className="font-display text-2xl leading-snug">Thanks. We will be in touch.</h3>
         <p className="mt-2 text-[15px] text-muted-foreground">
           {applying
-            ? "Your demo request and your application for the Spring 2027 cohort are in."
+            ? "Your demo request and your application for the Spring 2027 beta are in."
             : "Your demo request is in."}
         </p>
       </div>
@@ -100,7 +93,7 @@ export function EviDemoForm({
   return (
     <form onSubmit={handleSubmit} className={card} aria-labelledby="evi-demo-form-title">
       <h3 id="evi-demo-form-title" className="font-display text-2xl leading-snug">
-        {EVI_CTA.demo}
+        {EVI_CTA}
       </h3>
 
       <div className="mt-6 grid sm:grid-cols-2 gap-x-4 gap-y-4">
@@ -130,8 +123,6 @@ export function EviDemoForm({
         <Field label="Institution" name="institution" autoComplete="organization" />
         <Field label="Role" name="role" autoComplete="organization-title" />
         <Field label="Course or program" name="program" className="sm:col-span-2" />
-        <Field label="Number of students or teams" name="size" />
-        <Field label="When the discovery module starts" name="moduleStart" />
         {/* Honeypot: hidden from people, filled in by bots */}
         <input
           type="text"
@@ -143,18 +134,31 @@ export function EviDemoForm({
         />
       </div>
 
-      <div className="mt-6 space-y-3">
+      <div className="mt-6">
         <label className="flex items-start gap-2.5 text-[15px] font-medium text-ink cursor-pointer">
           <input
             type="checkbox"
-            name="applyForCohort"
+            name="applyForBeta"
             checked={applying}
-            onChange={(e) => onApplyingChange(e.target.checked)}
+            onChange={(e) => setApplying(e.target.checked)}
+            aria-controls="evi-beta-fields"
+            aria-expanded={applying}
             className="mt-1 h-4 w-4 shrink-0 accent-[var(--violet)]"
           />
-          <span>I would also like to apply for the Spring 2027 cohort</span>
+          <span>Apply for the Spring 2027 beta</span>
         </label>
-        <label className="flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
+        <div id="evi-beta-fields">
+          {applying ? (
+            <div
+              className="mt-4 grid sm:grid-cols-2 gap-x-4 gap-y-4 border-l-2 pl-4"
+              style={{ borderColor: "var(--violet)" }}
+            >
+              <Field label="Number of students or teams" name="size" />
+              <Field label="When the discovery module starts" name="moduleStart" />
+            </div>
+          ) : null}
+        </div>
+        <label className="mt-4 flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer">
           <input
             type="checkbox"
             name="newsletter"
@@ -170,7 +174,7 @@ export function EviDemoForm({
         className="mt-6 w-full px-5 py-3 text-white text-base font-medium transition-opacity hover:opacity-90 disabled:opacity-60"
         style={{ background: "var(--violet)" }}
       >
-        {status === "sending" ? "Sending…" : EVI_CTA.demo}
+        {status === "sending" ? "Sending…" : EVI_CTA}
       </button>
       {status === "error" ? (
         <p className="mt-3 text-sm" style={{ color: "var(--red)" }} role="alert">

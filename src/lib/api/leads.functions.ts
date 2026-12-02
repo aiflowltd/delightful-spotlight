@@ -126,46 +126,56 @@ export const submitLead = createServerFn({ method: "POST" })
     }),
   );
 
-// ─── /evi: demo requests, with an optional cohort application ────────────────
+// ─── /evi: demo requests, with an optional beta application ──────────────────
 
-const eviRequestSchema = z.object({
-  name: z.string().trim().min(1).max(200),
-  email: z.string().trim().email().max(320),
-  institution: z.string().trim().min(1).max(200),
-  role: z.string().trim().min(1).max(200),
-  program: z.string().trim().min(1).max(300),
-  size: z.string().trim().min(1).max(200),
-  moduleStart: z.string().trim().min(1).max(200),
-  // Ticked when the visitor also wants to apply for the Spring 2027 cohort.
-  applyForCohort: z.boolean().optional().default(false),
-  newsletter: z.boolean().optional().default(false),
-  // utm_* parameters the visitor arrived with, passed through from the page URL.
-  utm: z.record(z.string().max(300)).optional().default({}),
-  // Honeypot: real visitors never see or fill this field.
-  website: z.string().max(0).optional().default(""),
-});
+const eviRequestSchema = z
+  .object({
+    name: z.string().trim().min(1).max(200),
+    email: z.string().trim().email().max(320),
+    institution: z.string().trim().min(1).max(200),
+    role: z.string().trim().min(1).max(200),
+    program: z.string().trim().min(1).max(300),
+    // Ticked when the visitor also wants to apply for the Spring 2027 beta. The form only
+    // asks the next two questions in that case.
+    applyForBeta: z.boolean().optional().default(false),
+    size: z.string().trim().max(200).optional().default(""),
+    moduleStart: z.string().trim().max(200).optional().default(""),
+    newsletter: z.boolean().optional().default(false),
+    // utm_* parameters the visitor arrived with, passed through from the page URL.
+    utm: z.record(z.string().max(300)).optional().default({}),
+    // Honeypot: real visitors never see or fill this field.
+    website: z.string().max(0).optional().default(""),
+  })
+  .refine((data) => !data.applyForBeta || (data.size !== "" && data.moduleStart !== ""), {
+    message: "Class size and start date are needed to apply for the beta.",
+    path: ["size"],
+  });
 
 export const submitEviRequest = createServerFn({ method: "POST" })
   .inputValidator(eviRequestSchema)
   .handler(async ({ data }) => {
-    const applying = data.applyForCohort;
+    const applying = data.applyForBeta;
     const utm = Object.entries(data.utm)
       .filter(([key]) => /^utm_[a-z_]{1,40}$/.test(key))
       .slice(0, 10);
     return notify({
-      subject: `Evi demo request${applying ? " and cohort application" : ""}: ${data.name} (${data.institution})`,
+      subject: `Evi demo request${applying ? " and beta application" : ""}: ${data.name} (${data.institution})`,
       intro: applying
-        ? "Demo request from the Evi page. They also want to apply for the Spring 2027 cohort."
+        ? "Demo request from the Evi page. They also want to apply for the Spring 2027 beta."
         : "Demo request from the Evi page.",
       rows: [
-        ["Spring 2027 cohort", applying ? "Yes, wants to apply" : "No"],
+        ["Spring 2027 beta", applying ? "Yes, wants to apply" : "No"],
         ["Name", data.name],
         ["Email", data.email],
         ["Institution", data.institution],
         ["Role", data.role],
         ["Course or program", data.program],
-        ["Students or teams", data.size],
-        ["Discovery module starts", data.moduleStart],
+        ...(applying
+          ? ([
+              ["Students or teams", data.size],
+              ["Discovery module starts", data.moduleStart],
+            ] as Row[])
+          : []),
         ["Educator newsletter", data.newsletter ? "Yes, sign them up" : "No"],
         ...utm,
         ["Submitted", new Date().toISOString()],
