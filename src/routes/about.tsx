@@ -46,14 +46,28 @@ type Person = {
 const people: Person[] = [
   {
     name: "Darren Yee",
-    role: "Early Stage VC at NYU | Founder and 3x Operator | Accelerators and Courses",
+    role: "Venture Principal, NYU Leslie Entrepreneurial Institute | Creator of The Discovery Ladder",
     img: "/darren-yee.jpg",
     bio: (
       <>
-        Darren works with founders at the earliest, messiest stage — when an idea is still a hunch
-        and the evidence is thin. The Discovery Ladder grew out of a recurring frustration: watching
-        capable teams ship polished products to people who never asked for them. He built the
-        framework to give founders a way to tell real customer signal from their own optimism.
+        <p>
+          Darren Yee is a Venture Principal at the NYU Leslie Entrepreneurial Institute. He designs
+          and teaches the curriculum for the Institute's accelerator programs, where he coaches
+          hundreds of founders a year, and invests in pre-seed and seed startups through the NYU
+          Innovation Venture Fund.
+        </p>
+        <p>
+          He created the Discovery Ladder in 2026 to give founders and their instructors a shared
+          definition of what counts as evidence at each stage of customer discovery. The framework
+          builds on the established customer discovery canon. He has taught it in NYU's Startup
+          Sprint and Summer Launchpad and presented it at the 2026 GCEC conference.
+        </p>
+        <p>
+          Earlier in his career, Darren co-founded Acculis, a construction tech startup (Techstars
+          NYC '18), and held operating roles at startups in real estate tech, mental health tech and
+          online education. He is an alumnus of the accelerator he now runs and welcomes
+          conversations with educators who teach discovery.
+        </p>
       </>
     ),
   },
@@ -107,12 +121,12 @@ function AboutPage() {
                   )}
                   <div>
                     <h3 className="font-display text-2xl">{p.name}</h3>
-                    <div className="mt-1 text-sm text-muted-foreground sm:whitespace-nowrap">
-                      {p.role}
-                    </div>
+                    <div className="mt-1 text-sm text-muted-foreground">{p.role}</div>
                   </div>
                 </div>
-                <p className="mt-5 text-[0.98rem] leading-relaxed text-ink">{p.bio}</p>
+                <div className="mt-5 space-y-4 text-[0.98rem] leading-relaxed text-ink">
+                  {p.bio}
+                </div>
               </article>
             ))}
           </div>
