@@ -77,12 +77,9 @@ async function notify(message: { subject: string; intro: string; rows: Row[]; re
       message.subject,
       Object.fromEntries(message.rows),
     );
-    // Locally, let the form succeed so the page can be previewed. In production,
-    // fail loudly so a missing setting is noticed instead of silently losing leads.
-    if (process.env.NODE_ENV === "production") {
-      throw new Error("Could not send your request. Please try again later.");
-    }
-    return { ok: true };
+    // Fail loudly everywhere, so a missing setting is noticed instead of the form
+    // thanking the visitor for a request nobody receives.
+    throw new Error("Could not send your request. Please try again later.");
   }
 
   const { text, html } = renderEmail(message.intro, message.rows);
