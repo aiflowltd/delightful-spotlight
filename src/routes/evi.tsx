@@ -240,8 +240,8 @@ const steps = [
 
 /**
  * Track record. The section after "How it works". Empty a stat's value to hide it. The
- * headline reads "<before> NYU Entrepreneurial Institute <after>", with the name drawn by
- * `NyuName` below.
+ * headline reads "<before> NYU Leslie Entrepreneurial Institute <after>", with the name
+ * drawn by `NyuName` below.
  */
 const TRACK_RECORD_HEADLINE = { before: "Tested at the", after: "since May 2026." };
 
@@ -252,9 +252,10 @@ const TRACK_RECORD_HEADLINE = { before: "Tested at the", after: "since May 2026.
  * the same name in /design/evi/. Every image is 1.1em tall with its baseline 0.84em down.
  */
 const NYU_NAME = {
-  text: "NYU Entrepreneurial Institute",
+  text: "NYU Leslie Entrepreneurial Institute",
   words: [
     { src: "/evi/nyu-name-nyu.webp", width: 441, height: 220 },
+    { src: "/evi/nyu-name-leslie.webp", width: 607, height: 220 },
     { src: "/evi/nyu-name-entrepreneurial.webp", width: 1596, height: 220 },
     { src: "/evi/nyu-name-institute.webp", width: 873, height: 220 },
   ],
@@ -721,11 +722,12 @@ function TrackRecord({ draft }: { draft: boolean }) {
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
         <div className="grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16 items-center">
           <div>
-            {/* Three lines, with the name on its own. The size steps down beside the
-                stats so the name still fits on one line. */}
-            <h2 className="font-display font-semibold text-[clamp(1.6rem,8.4vw,2rem)] sm:text-[clamp(2.2rem,6.2vw,2.6rem)] lg:text-[clamp(1.9rem,3.3vw,2.4rem)] leading-[1.1] tracking-[-0.03em]">
+            {/* Three lines, with the name on its own. The size follows the column so the
+                name fits on one line from 640px up, stepping down beside the stats. On a
+                phone it takes two lines, "NYU Leslie" then "Entrepreneurial Institute". */}
+            <h2 className="font-display font-semibold text-[clamp(1.5rem,7vw,2rem)] sm:text-[clamp(2rem,5.2vw,2.6rem)] lg:text-[clamp(1.7rem,2.7vw,2rem)] leading-[1.1] tracking-[-0.03em]">
               <span className="block">{TRACK_RECORD_HEADLINE.before}</span>{" "}
-              <span className="block">
+              <span className="block [text-wrap:balance]">
                 <NyuName />
               </span>{" "}
               <span className="block">{TRACK_RECORD_HEADLINE.after}</span>
